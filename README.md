@@ -8,8 +8,9 @@
 3. Settings > Pages에서 Branch를 `main`, 폴더를 `/ (root)`로 고르고 Save를 누릅니다.
 4. 1~2분 뒤 `https://아이디.github.io/저장소이름/`에서 열립니다.
 
-## 음악 바꾸기
-`audio` 폴더에 `bgm.mp3`를 넣고 `index.html`에서 `MUSIC=''`를 `MUSIC='audio/bgm.mp3'`로 바꿉니다.
+## 음악
+`audio/bgm.mp3`는 이 게임을 위해 새로 만든 곡입니다. 다른 곡으로 바꾸려면 같은 이름의 파일로 덮어쓰고, `index.html`의 `LOOP=[1,81]`을 `LOOP=null`로 바꿉니다.
+피아노 소리: Salamander Grand Piano V3, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (음높이와 울림을 다듬어 사용)
 
 ## 기록
 최고 기록은 플레이한 브라우저 안에만 저장됩니다.
