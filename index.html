@@ -617,9 +617,10 @@ $('home').onclick=$('hm').onclick=()=>{enterIntro();$('go').focus({preventScroll
 const HOSTED=!window.claude,LINK=HOSTED?location.href.split(/[?#]/)[0]:'https://claude.ai/artifact/GaTwF9WZxro7Yx95jazR8e';let blob=null,url='',dl=null;
 let kind=0;
 let blobs=[],cards=[];
+function flames(x,y,r,n,len,wid,rot){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle='#ffb454';for(let i=0;i<n;i++){c.save();c.rotate(i/n*TAU);c.beginPath();const A=[],B=[],l=len*(i%2?.78:1);for(let j=0;j<=40;j++){const q=j/40,px=r*1.075+q*l,py=Math.sin(q*13)*l*.066*(1-q*.3),w=wid*Math.pow(1-q,.75)+.25;A.push([px,py-w]);B.unshift([px,py+w])}[...A,...B].forEach((p,j)=>c[j?'lineTo':'moveTo'](p[0],p[1]));c.fill();c.restore()}c.restore()}
 function firstClouds(y,R,sc){const H0=H,b0=art[1].b,p=PAL[1];H=675;art[1].b=p.bank.map((q,i)=>bankArt(q,p.gnd[0],i,675,p.sky));hills(y,1,2.7,300,R,undefined,sc);art[1].b=b0;H=H0}
 function poster(){ // 메인 포스터의 그림. 숫자, 해, 양이 서로 걸리지 않게 위에서 아래로 차례로 앉힌다
-  const hz=606,Q=IM.poster;sunAt=[268,420,150];world(hz,1,2.2);c.globalAlpha=1;sunLow=1;firstClouds(hz+4,1012,1);sunLow=null;rayLen=1.38;sun(hz,1,0);sunAt=null;rayLen=2.2;land(hz,1,null,.35);c.globalAlpha=.36;c.drawImage(shadowIm,92,602,352,58);c.globalAlpha=1;
+  const hz=606,Q=IM.poster;sunAt=[268,428,128];world(hz,1,2.2);c.globalAlpha=1;sunLow=1;firstClouds(hz+4,1012,1);sunLow=null;rayLen=0;flames(...sunAt,12,72,9,-Math.PI/2);sun(hz,1,0);sunAt=null;rayLen=2.2;land(hz,1,null,.35);c.globalAlpha=.36;c.drawImage(shadowIm,92,602,352,58);c.globalAlpha=1;
   if(Q){const h=338,w=h*Q.width/Q.height;c.drawImage(Q,271-w/2,602-h,w,h)}else{const n=IM.jump.width/6;c.drawImage(IM.jump,(9%6)*n,n,n,n,110,356,318,318)}}
 function resultCard(){ // 0 오늘 밤 기록(엔딩과 같은 장면), 1 나의 2027, 2 메롱. 세 장을 한 번에 그린다
   const old=c,kt=t,kf=fx,fl=float,out=[];
