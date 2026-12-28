@@ -102,7 +102,7 @@ dialog .cta{box-shadow:inset 0 0 0 1.500px var(--soft)}
 @media(min-width:701px){#intro{--w:min(66vw,128vh,1300px);justify-content:flex-end;padding-bottom:7vh;gap:0}#go{font-size:19px;padding:0 40px;min-height:60px}#go{margin-top:0}.ttl{margin:0}}
 @media(min-width:701px){#say{left:5vw;right:auto;top:auto!important;bottom:calc(var(--t)*.36)!important;left:calc(var(--cx) + var(--t)*.55)!important;text-align:left;font-size:clamp(54px,5.4vw,88px)}}
 </style>
-<style>#es{font-family:"Hahmlet",AppleMyungjo,Batang,serif!important;font-size:clamp(34px,4.6vw,68px)!important;font-weight:300!important;letter-spacing:.06em!important;line-height:1.1!important}#go,#go:disabled,#go:not(:disabled):hover{background:none!important;padding:0!important;min-width:0;min-height:0!important;border-radius:40px!important;width:204px;height:66px;opacity:1;position:relative}
+<style>@media(max-width:700px){#intro #go{margin-bottom:clamp(8px,calc((100vh - 540px)*.25),8.5vh)!important}}#es{font-family:"Hahmlet",AppleMyungjo,Batang,serif!important;font-size:clamp(34px,4.6vw,68px)!important;font-weight:300!important;letter-spacing:.06em!important;line-height:1.1!important}#go,#go:disabled,#go:not(:disabled):hover{background:none!important;padding:0!important;min-width:0;min-height:0!important;border-radius:40px!important;width:204px;height:66px;opacity:1;position:relative}
 #gs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#gb{fill:none;stroke:#fff0da;stroke-linecap:round;transition:stroke .2s}#gp{fill:none}#gs text{fill:#2a2050;font-size:21px;font-weight:500;letter-spacing:.06em;text-anchor:middle}#go:not(:disabled):hover #gb{stroke:#fff}#go:disabled #gb{opacity:.85}#go:disabled text{font-size:15px;letter-spacing:0}
 @media(min-width:701px){#go,#go:disabled,#go:not(:disabled):hover{width:250px;height:80px}#go:not(:disabled) text{font-size:24px}}
 </style><section id="intro" class="ov"><svg id="arc" aria-hidden="true"><defs><path id="ap"/><path id="aq"/></defs><text><textPath id="t1" href="#ap" startOffset="50%">좋은 한 해가 될 거양</textPath></text><text><textPath id="t2" href="#aq" startOffset="50%"></textPath></text></svg><div class="ttl"><svg id="sw" viewBox="0 0 1000 270" aria-hidden="true"></svg><h1 class="sr">좋은 한 해가 될 거양</h1></div><button class="cta" id="go" type="button" disabled><svg id="gs" aria-hidden="true"><path id="gb"/><path id="gp"/><text><textPath id="gt" href="#gp" startOffset="50%">양을 부르는 중</textPath></text></svg></button><small id="cr">© 2026 Chaehyun Kim</small></section>
@@ -439,7 +439,7 @@ function orbit(back){ // 207: 붉은 양 열두 마리가 금빛 별가루를 �
   if(!back||!egg||egg.k!==207)return;const T=t-egg.t;if(T<0||T>12)return;const wide=W>700,x=fx,R=GR.R,top=GR.oy-GR.R,RR=R+Math.min(H*(wide?.26:.20),top-H*.13),am=Math.min(1.5,Math.asin(cl((W*.62)/RR,0,.98))),z=wide?H*.17:W*.25,gap=z*.92/RR,sp=(2*am+12*gap)/11.4;
   c.fillStyle='#ffb02e';for(let i=0;i<150;i++){const a=-am+HS(i+11)*2*am,u=(T*sp-am-a)/gap;if(u<0||u>13.5)continue;const w=(HS(i+31)-.5)*z*.9,e=cl(u*2,0,1)*cl((13.5-u)/2,0,1);c.globalAlpha=e*(.55+.4*Math.sin(t*4+i*2));c.beginPath();spark(x+Math.sin(a)*(RR+w),GR.oy-Math.cos(a)*(RR+w)+u*z*.012,z*(.025+.045*HS(i+51)));c.fill()}
   for(let j=11;j>=0;j--){const a=-am+T*sp-j*gap;if(a<-am-.2||a>am+.3)continue;const r_=RR+Math.sin(t*2.2+j*1.9)*z*.10;c.globalAlpha=1;drift1([4,2,8,1][j%4],x+Math.sin(a)*r_,GR.oy-Math.cos(a)*r_,z*(.86+.14*HS(j+5)),a+Math.sin(t*1.7+j)*.10,t)}c.globalAlpha=1}
-function surprise(k){if(peek)peek.l=Math.min(peek.l,Math.max(.1,t-peek.t+.18));mist=null;egg={k,t};const N=k===27?[523,659,784,1047,1319,1568]:[392,523,659,784,1047,1319,1568,2093];N.forEach((f,i)=>{tone(f,.9,.10,'triangle',i*.11);tone(f*2,.7,.03,'sine',i*.11+.04)});say('')}
+function surprise(k){egg={k,t};const N=k===27?[523,659,784,1047,1319,1568]:[392,523,659,784,1047,1319,1568,2093];N.forEach((f,i)=>{tone(f,.9,.10,'triangle',i*.11);tone(f*2,.7,.03,'sine',i*.11+.04)});say('')}
 const FL=5;function drift1(i,x,y,z,a,T){const n=IM.fl.width/FL;c.save();c.translate(x,y);c.rotate(a);if(i%4===2)c.scale(-1,1);c.drawImage(IM.fl,(i%10%FL)*n,Math.floor((i%10)/FL)*n,n,n,-z/2,-z/2,z,z);c.restore()}
 const HEAP={"p02":[1.294,0.958],"p03":[1.441,1.066],"p04":[1.558,1.153],"p05":[1.667,1.234],"p06":[1.511,1.114],"p07":[1.818,1.296],"p08":[1.987,1.386],"p09":[1.992,1.474],"p10":[2.266,1.257],"p11":[2.241,1.458],"p12":[2.119,1.352],"p13":[2.102,1.492],"p14":[2.475,1.831],"p15":[2.539,1.699],"p16":[2.47,1.422],"p17":[2.523,1.554],"p18":[2.342,1.667],"p19":[2.579,1.819],"p20":[2.314,1.695],"q24":[3.038,2.01],"q36":[3.195,2.092]},heapOf=n=>n<=20?'p'+String(n).padStart(2,'0'):n<30?'q24':'q36';
 const fetchHeap=n=>{const h=heapOf(n);if(n>1&&n<50&&!IM[h])load(h,'sleep-'+h).catch(()=>{})}; // 필요한 더미 한 장만 미리 부른다
@@ -530,7 +530,7 @@ function camera(dt){
   if(state==='sleep'){if(!nap)nap={u:cam.u,y:cam.y,x:fx,r:cam.r};const p=cl((t-endAt)/2.7,0,1),e=p*p*(3-2*p),m=cl((t-endAt)/1.9,0,1),s=m*m*(3-2*m);cam.u=Math.exp(mix(Math.log(nap.u),Math.log(.012*VIEW.r/cam.r),e));cam.d=VIEW.d/cam.u;cam.y=mix(nap.y,H*.5-fy-Math.min(H*.34,.94*cam.r*U*cam.u),s);fx=mix(nap.x,W/2,s);return}nap=null;
   cam.u=Math.exp(mix(Math.log(cam.u),Math.log(to),q));cam.d=VIEW.d/cam.u;
   {const y=cl(count/60,0,1),R1=state==='play'?Math.exp(mix(Math.log(FLAT),Math.log(VIEW.r),y*y*(3-2*y))):VIEW.r;cam.r=Math.exp(mix(Math.log(cam.r),Math.log(R1),Math.min(1,dt*(state==='play'&&t<2.4?3:1.3))))}
-  const far=state==='intro'?0:cl(Math.log(cam.u)/Math.log(min),0,1);cam.y=state==='intro'?H*(W>700?-.115:-.045):mix(cam.y,-H*(W>700?.045:.03)*far,Math.min(1,dt*2));if(state!=='intro')cam.y=Math.max(cam.y,1.66*U*cam.u+14-fy);
+  const far=state==='intro'?0:cl(Math.log(cam.u)/Math.log(min),0,1);cam.y=state==='intro'?H*(W>700?-.115:-.045):mix(cam.y,H*(W>700?-.045:Math.min(.06,1-T*1.04/H-.045-.58))*far,Math.min(1,dt*2));if(state!=='intro')cam.y=Math.max(cam.y,1.66*U*cam.u+14-fy);
   if(W>700)fx+=(W*(state==='intro'?(W>700?.5:.5):mix(.62,.54,far))-fx)*Math.min(1,dt*1.9)}
 
 /* ── 장식 획: 내려갈 때 굵고 올라갈 때 가는 펜글씨 ─── */
@@ -618,8 +618,8 @@ const HOSTED=!window.claude,LINK=HOSTED?location.href.split(/[?#]/)[0]:'https://
 let kind=0;
 let blobs=[],cards=[];
 const CLOUDX=300;function poster(){ // 메인 포스터의 그림. 숫자, 해, 양이 서로 걸리지 않게 위에서 아래로 차례로 앉힌다
-  const hz=606,Q=IM.poster;sunAt=[270,362,80];world(hz,1,2.2);c.globalAlpha=1;sunLow=1;hills(hz+4,1,2.7,3100,undefined,undefined,2.05);hills(hz+4,1,2.7,1900,undefined,undefined,1.30);sunLow=null;rayLen=1.92;sun(hz,1,0);sunAt=null;rayLen=2.2;land(hz,1,null,.35);c.globalAlpha=.36;c.drawImage(shadowIm,158,604,220,40);c.globalAlpha=1;
-  if(Q){const h=232,w=h*Q.width/Q.height;c.drawImage(Q,268-w/2,574-h,w,h)}else{const n=IM.jump.width/6;c.drawImage(IM.jump,(9%6)*n,n,n,n,110,356,318,318)}}
+  const hz=606,Q=IM.poster;sunAt=[268,420,150];world(hz,1,2.2);c.globalAlpha=1;sunLow=1;hills(hz+4,1,2.7,3100,undefined,undefined,2.05);hills(hz+4,1,2.7,1900,undefined,undefined,1.30);sunLow=null;rayLen=1.38;sun(hz,1,0);sunAt=null;rayLen=2.2;land(hz,1,null,.35);c.globalAlpha=.36;c.drawImage(shadowIm,92,602,352,58);c.globalAlpha=1;
+  if(Q){const h=338,w=h*Q.width/Q.height;c.drawImage(Q,271-w/2,602-h,w,h)}else{const n=IM.jump.width/6;c.drawImage(IM.jump,(9%6)*n,n,n,n,110,356,318,318)}}
 function resultCard(){ // 0 오늘 밤 기록(엔딩과 같은 장면), 1 나의 2027, 2 메롱. 세 장을 한 번에 그린다
   const old=c,kt=t,kf=fx,fl=float,out=[];
   const S='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',B='Hahmlet,AppleMyungjo,Batang,serif',F=(z,f)=>c.font=`${z}px ${f}`,L=twoLines(wishNow);
