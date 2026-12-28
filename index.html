@@ -89,11 +89,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #lives img{width:clamp(48px,calc(var(--t)*.20),72px);height:clamp(48px,calc(var(--t)*.20),72px);filter:drop-shadow(0 3px 5px rgba(14,10,46,.45));transition:transform .4s,opacity .4s}#lives img.x{opacity:.75;transform:scale(.72)}
 dialog{border:0;padding:22px;width:min(780px,calc(100vw - 16px));max-height:calc(100dvh - 12px);overflow:auto;background:#241d42;color:var(--ink);text-align:center}
 dialog::backdrop{background:rgba(12,10,28,.6)}
-#dlg{--p:clamp(20px,2.6vmin,30px);--cw:min(calc(100vw - 2*var(--p) - 20px),calc((100dvh - 2*var(--p) - 172px)*.8),620px);box-sizing:border-box;width:calc(var(--cw) + 2*var(--p))!important;max-width:none;max-height:none;padding:var(--p) 0!important;overflow:hidden}
-#deck{display:flex;gap:calc(2*var(--p));padding:0 var(--p);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#deck::-webkit-scrollbar{display:none}.cd{flex:0 0 var(--cw);scroll-snap-align:center;aspect-ratio:4/5;background:#322a58}.cd>*{display:block;width:100%;height:100%}
+#dlg{--p:clamp(20px,2.6vmin,30px);--cw:min(calc(100vw - 2*var(--p) - 20px),calc((100dvh - 2*var(--p) - 172px)*.6757),620px);box-sizing:border-box;width:calc(var(--cw) + 2*var(--p))!important;max-width:none;max-height:none;padding:var(--p) 0!important;overflow:hidden}
+#deck{display:flex;gap:calc(2*var(--p));padding:0 var(--p);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#deck::-webkit-scrollbar{display:none}.cd{flex:0 0 var(--cw);scroll-snap-align:center;aspect-ratio:1080/1598;background:#322a58}.cd>*{display:block;width:100%;height:100%}
 .pick{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;margin:6px 0 4px}.pick button{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:var(--soft);cursor:pointer}.pick button:hover{color:var(--ink)}.pick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #dots{display:flex;gap:9px}#dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);opacity:.4;transition:.3s}#dots i.on{opacity:1;background:var(--amber);transform:scale(1.25)}
-#dlg #nt{position:absolute;left:50%;top:calc(var(--p) + var(--cw)*1.25 - 58px);transform:translateX(-50%);width:max-content;max-width:calc(var(--cw) - 28px);margin:0;min-height:0;padding:10px 18px;border-radius:22px;background:rgba(29,23,53,.92);color:var(--ink);font-size:14px;line-height:1.45}#dlg #nt:empty{display:none}
+#dlg #nt{position:absolute;left:50%;top:calc(var(--p) + var(--cw)*1.4796 - 58px);transform:translateX(-50%);width:max-content;max-width:calc(var(--cw) - 28px);margin:0;min-height:0;padding:10px 18px;border-radius:22px;background:rgba(29,23,53,.92);color:var(--ink);font-size:14px;line-height:1.45}#dlg #nt:empty{display:none}
 .acts{display:flex;justify-content:center;gap:clamp(26px,4vmin,40px);margin:0}.acts button{display:grid;justify-items:center;gap:9px;padding:0;background:none;border:0;color:var(--soft);font-size:14px;cursor:pointer}.acts i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,243,223,.10);color:var(--ink);transition:background .2s,transform .2s}#sv i{background:var(--ink);color:#241d42}.acts svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.acts button:hover i{transform:translateY(-2px)}#cp:hover i{background:rgba(255,243,223,.18)}.acts button:hover{color:var(--ink)}.acts button:focus-visible{outline:none}.acts button:focus-visible i{outline:2px solid var(--amber);outline-offset:4px}
 dialog .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}dialog p{margin:8px 20px 0;min-height:1.4em;font-size:15px;color:var(--soft)}
 dialog .cta{box-shadow:inset 0 0 0 1.500px var(--soft)}
@@ -185,7 +185,7 @@ function layout(){
   T=W>700?cl(H*.46,230,400):cl(Math.min(H*.34,W*.58),180,270);const R=document.documentElement.style;R.setProperty('--t',T+'px');R.setProperty('--cx',W>700?Math.round(T*.5)+'px':Math.round(W-T*.47)+'px');fitWish();
   U=cl(Math.min(W*.33,H*.36),112,330);fx=fx&&state!=='intro'?fx:W*(W>700?.5:.5);if(W<=700)fx=W*.52;fy=H*(W>700?.67:.58);V=W>700?3.35:2.75;
   shadowIm=document.createElement('canvas');shadowIm.width=256;shadowIm.height=128;shadeK=-1;tintShadow(cam.k)}
-const IM={};const poster=()=>IM.poster?Promise.resolve():load('poster','poster2').catch(()=>{});const load=(k,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{IM[k]=i;ok()})};i.onerror=no;i.src='img/'+src+'.webp'});
+const IM={};const posterReady=()=>IM.poster?Promise.resolve():load('poster','poster2').catch(()=>{});const load=(k,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{IM[k]=i;ok()})};i.onerror=no;i.src='img/'+src+'.webp'});
 const rays=document.createElement('canvas');{ // 달 둘레의 물결 햇살
   rays.width=rays.height=1600;const g=rays.getContext('2d');g.translate(800,800);g.scale(2.5,2.5);g.fillStyle='#ffb454';for(let i=0;i<11;i++){g.save();g.rotate(i/11*TAU);g.beginPath();const L=[],R=[];for(let j=0;j<=40;j++){const q=j/40,x=158+q*(i%2?118:152),y=Math.sin(q*13)*8*(1-q*.3),w=13*Math.pow(1-q,.75)+.6;L.push([x,y-w]);R.unshift([x,y+w])}[...L,...R].forEach((p,j)=>g[j?'lineTo':'moveTo'](p[0],p[1]));g.fill();g.restore()}}
 /* 센 양은 별이 되고, 별은 차례로 이어져 별자리가 된다. e는 이어질 별 번호 */
@@ -200,7 +200,7 @@ function constellations(hz){
   const wide=W>700,dk=dark(cam.k),col=dk>.3?'#fff3df':'#33296e';
   const X=wide?[.155,.845]:[.20,.80],R1=wide?Math.min(W*.066,H*.112):Math.min(W*.135,54),cy1=wide?H*.215:H*.165,free=x=>{if(!sunNow)return 1;const d=Math.hypot(x*W-sunNow[0],cy1-sunNow[1]);return cl((d-R1*1.02-sunNow[2]*2.25)/(R1*.45),0,1)};
   sky.forEach((s,i)=>{const back=sky.length-1-i;s.q+=(back-s.q)*.03;if(s.x<0)s.x=free(X[0])>=free(X[1])?0:1;if(s.a<.03&&!free(X[s.x])&&free(X[1-s.x])>.5)s.x=1-s.x; // 해가 다가오면 스러졌다가 하늘 반대편에서 다시 뜬다
-    const want=free(X[s.x]);s.a+=(want-s.a)*(want<s.a?.14:.05);const F=FIG[s.f],R=R1,cx=W*X[s.x],cy=cy1+Math.sin(t*.4+s.id)*2,al=(1-cl(s.q*1.6,0,1))*Math.min(s.a,free(X[s.x]))*(1-gone);if(al<=.01)return;
+    const want=during27()?0:free(X[s.x]);s.a+=(want-s.a)*(want<s.a?.14:.05);const F=FIG[s.f],R=R1,cx=W*X[s.x],cy=cy1+Math.sin(t*.4+s.id)*2,al=(1-cl(s.q*1.6,0,1))*Math.min(s.a,free(X[s.x]))*(1-gone)*(egg&&egg.k===27?cl((egg.t-t)/.3,0,1)+cl((t-egg.t-7.6)/.6,0,1):1);if(al<=.01)return;
     const A=F.p.map(p=>[cx+p[0]*R,cy+p[1]*R]),full=s.t.length>=F.p.length,g0=full?cl(1-(t-s.t[s.t.length-1])/1.8,0,1):0,o=proj(0,0,.8);
     const at=k=>{const e=1-Math.pow(1-cl((t-s.t[k])/.95,0,1),3);return[mix(o[0],A[k][0],e),mix(o[1],A[k][1],e)-Math.sin(e*Math.PI)*U*.22,e]};
     c.strokeStyle=g0?'#ffb454':col;c.lineCap='round';c.lineWidth=1.3+g0*1.6;for(const[a,b]of F.e){if(a>=s.t.length||b>=s.t.length)continue;const k=cl((t-s.t[Math.max(a,b)]-.85)/.45,0,1);if(!k)continue;const P=A[b],Q=A[a];c.globalAlpha=al*(.5+g0*.5);c.beginPath();c.moveTo(P[0],P[1]);c.lineTo(mix(P[0],Q[0],k),mix(P[1],Q[1],k));c.stroke()}
@@ -327,23 +327,24 @@ function settle(){ // 자리는 처음 한 번만 정한다. 카메라가 움직
   let s0=0,s1=2.4;for(let i=0;i<16;i++){const s=(s0+s1)/2,[,Y]=placeAt(-2.05-s,5.5);Math.abs(Y)<.80?s0=s:s1=s}
   const A=[];let id=1;const far=(X,Y,d)=>A.every(o=>Math.hypot(o[0]-X,o[1]-Y)>d),add=(l,m,h,r_,lo,hi,d)=>{const[X,Y]=placeAt(l,r_);if(Math.abs(Y)<(X<0?.72:.6)||!far(X,Y,d))return;A.push([X,Y,m,h,id++,lo,hi])};
   for(const[l0,m,h]of NEAR)if(m!==12)add(l0-(l0<-2?s1:0),m,h*1.12,5.5,0,99,.12);
-  for(const[l,m,h]of[[-3.2,10,1.75],[-4.1,0,1.45],[-4.9,10,1.6],[-5.8,11,.8],[-6.6,10,1.7],[2.9,10,1.6],[3.7,0,1.45],[4.5,3,1.35],[5.2,10,1.75],[6.1,5,1.5],[6.9,10,1.7],[-3.7,8,.38],[3.3,9,.30],[4.9,8,.40]])add(l,m,h,10.5,6.7,19,.95);
-  for(const[l,m,h]of[[-3.4,10,2.1],[-4.3,0,1.8],[-5.3,10,1.9],[-6.4,0,1.9],[-7.4,10,2.2],[2.7,10,1.9],[3.8,0,1.8],[4.8,10,2.1],[5.9,5,1.8],[6.9,0,1.8],[7.9,10,2.1],[-4.8,8,.5],[4.3,8,.5]])add(l,m,h,26,12.5,99,1.1);
-  const P=5.5,D=[];for(const[v,k,s]of PTS){const a=Math.acos(cl(v[2],-1,1)),n=Math.max(1e-4,Math.hypot(v[0],v[1])),X=P*a*v[0]/n,Y=P*a*v[1]/n;if(far(X,Y,.42+s*.3))D.push([X,Y,k,s,id++,0,7.4])}
-  WORLD=[...A,...D,...MEADOW.map(([X,Y,m,h])=>[X,Y,m,h,id++,0,99]).filter(e=>far(e[0],e[1],.30)&&D.every(o=>Math.hypot(o[0]-e[0],o[1]-e[1])>.34))]}
+  for(const[l,m,h]of[[3.0,8,.30],[-4.75,10,1.45],[-5.5,0,1.2],[4.9,10,1.35],[5.6,0,1.15],[6.3,10,1.4],[-6.2,10,1.3],[-1.85,7,.34],[2.25,2,.30]])add(l-(l<-2?s1*.5:0),m,h,5.5,0,99,.34);
+  const P=5.5,D=[],near=(X,Y)=>{const p=Math.hypot(X,Y)||1e-6,a=p/P,k=Math.sin(a)*P/p;return 2.7/Math.max(.2,2.7-.698*X*k+.629*Y*k-.342*(Math.cos(a)*P-P))};
+  for(const[v,k,s]of PTS){const a=Math.acos(cl(v[2],-1,1)),n=Math.max(1e-4,Math.hypot(v[0],v[1])),X=P*a*v[0]/n,Y=P*a*v[1]/n,front=near(X,Y)>1.1&&a<1.3,big=k<6&&k!==2||k===10||k===11,h=front&&big?s*.40:s;if(far(X,Y,.36+h*.3))D.push([X,Y,k,h,id++,0,front?99:7.4])} // 카메라 앞쪽의 나무는 처음부터 어린나무로 둔다
+  const G=[];for(let i=0;i<900;i++){const X=-5.6+HS(i+1300)*9.2,Y=-4.6+HS(i+2700)*9.8,k=[7,8,6,7,9,6,7,8,2,6,7,10][i%12],h={7:.21,8:.17,6:.20,9:.22,2:.17,10:.42}[k]*(.75+.55*HS(i+3900));if(k===9&&HS(i+77)>.42||Math.abs(Y)<(X>.1?.70:.46)||Math.abs(X)<.5&&Math.abs(Y)<1.1||X>0&&X<1.4&&Y>0&&Y<1.2)continue;if(k===10&&near(X,Y)>1.5)continue;const d=.40+(k===10?.16:0);if(far(X,Y,.34)&&D.every(o=>Math.hypot(o[0]-X,o[1]-Y)>d)&&G.every(o=>Math.hypot(o[0]-X,o[1]-Y)>d))G.push([X,Y,k,h,id++,0,99])}
+  WORLD=[...A,...D,...G]}
 let FAIR=null,SLEEPY=null;
 function gather(){ // 이번 프레임에 그릴 것을 모은다. 새로 눈에 들어온 것은 언제나 작게 돋아나 제 크기로 자란다
   FRONTS=[];BACKS=[];if(t<growT-.01||t-growT>1){GROW.clear();HELD.clear()}const dt=Math.min(.1,Math.max(0,t-growT));growT=t;
   const spot=(X,Y,m,h,id,r0,r1,now)=>{const f=facing(X,Y);if(f<=0&&(m>5&&m!==10||facing(X,Y,h*.75)<=0)){GROW.delete(id);HELD.delete(id);return}
     const q=proj(X,Y,0);if(!q)return;const z0=h*U*q[2],off=q[0]<-z0*.4||q[0]>W+z0*.4||q[1]>H+z0||q[1]<-z0*.2;if(off){GROW.delete(id);HELD.delete(id);return}
-    let v=1;if(!now){const big=m<6&&m!==2||m===10||m===11,want=cam.r>=r0&&cam.r<=r1&&(state==='sleep'||q[2]<(big?1.12:2.5))&&!(state==='play'&&t<.5+HS(id)*.9)&&!(yearBox&&f>0&&q[0]>yearBox[0]&&q[0]<yearBox[2]&&q[1]>yearBox[1]&&q[1]-z0*.6<yearBox[3]);v=cl((GROW.get(id)||0)+(want?dt/.62:-dt/.38),0,1);GROW.set(id,v)}
+    let v=1;if(!now){const g=GROW.get(id)||0,want=g>0||cam.r>=r0&&cam.r<=r1&&!(state==='play'&&t<.5+HS(id)*.9);v=cl((GROW.get(id)||0)+(want?dt/.62:-dt/.38),0,1);GROW.set(id,v)}
     const z=z0*pop(v*v*(3-2*v));if(z<2)return;let a=stance(q[0],q[1])[0];const b=HELD.get(id);if(b!==undefined&&Math.abs(a-b)<.35)a=mix(b,a,.35);HELD.set(id,a);(f>0?FRONTS:BACKS).push([q[0],q[1],m,z,a,q[2],id*3.1])};
   if(state==='intro'){if(!FAIR)FAIR=FRONT.map(([l,m,h],i)=>[...placeAt(l,VIEW.r),m,h,9000+i]);for(const[X,Y,m,h,id]of FAIR)spot(X,Y,m,h,id,0,99,1);YARD().forEach(([x,y,m,h],i)=>FRONTS.push([x*W,y*H,m,h*H,stance(x*W,y*H)[0],9+y,x*50]))}
   else{if(!WORLD)settle();for(const e of WORLD)spot(...e);
     if(state==='sleep'&&cam.r>7.4){if(!SLEEPY||SLEEPY.r!==cam.r){const k=Math.pow(cam.r/5.5,.72);SLEEPY=PTS.map(([v,m,s],i)=>{const a=Math.acos(cl(v[2],-1,1)),n=Math.max(1e-4,Math.hypot(v[0],v[1]));return[cam.r*a*v[0]/n,cam.r*a*v[1]/n,m,s*k,20000+i]}).filter(e=>Math.hypot(e[0],e[1])>5);SLEEPY.r=cam.r}for(const[X,Y,m,h,id]of SLEEPY)spot(X,Y,m,h,id,0,99)}}
   FRONTS.sort((a,b)=>a[5]-b[5]);BACKS.sort((a,b)=>a[5]-b[5])}
 function scenery(k,ink){ // 먼 것부터 차례로
-  for(const[x,y,m,z,a]of FRONTS)if(m<90&&m!==12){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.30;c.drawImage(shadowIm,-z*(m>5?.55:.26),-z*(m>5?.13:.06),z*(m>5?1.35:.80),z*(m>5?.27:.14));c.restore()}
+  for(const[x,y,m,z,a]of FRONTS)if(m<90&&m!==12&&z>15){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.30;c.drawImage(shadowIm,-z*(m>5?.55:.26),-z*(m>5?.13:.06),z*(m>5?1.35:.80),z*(m>5?.27:.14));c.restore()}
   for(const e of FRONTS)put(e,k,ink);c.globalAlpha=1}
 function put([x,y,m,z,a,,s],k,ink){c.save();c.translate(x,y);c.rotate(a);
   if(m>89){c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=Math.max(.7,z*.10);c.beginPath();if(m===90)for(let j=0;j<=44;j++){const a=j*.2,k_=z*(.08+j*.0164)*.62;c[j?'lineTo':'moveTo'](Math.cos(a)*k_,Math.sin(a)*k_)}else for(const a of[-.8,-.35,.1,.6]){c.moveTo(a*z*.3,z*.3);c.quadraticCurveTo(a*z*.5,-z*.2,a*z*1.1,-z*(.6-Math.abs(a)*.4))}c.stroke()}
@@ -376,34 +377,41 @@ function auroraArt(){ // 알갱이로 짠 오로라 커튼 두 겹
     for(let x=0;x<w;x++){const v=x/w,y0=h*.90-h*.05*Math.sin(v*23+n*2)-h*.03*Math.sin(v*51+n),len=h*(n?.30:.36)*(.55+.75*N(v*13,n+3)),ray=.42+.58*N(v*w/17,n+9)*(.55+.45*N(v*w/5,n+5)),ed=cl(v/.22,0,1)*cl((1-v)/.22,0,1)*(.45+.55*N(v*6,n+20));
       for(let y=Math.max(0,Math.floor(y0-len*2.4));y<Math.min(h,y0+h*.05);y++){const q=(y0-y)/len,a=(q<0?Math.exp(q*len/(h*.012)):Math.exp(-q*1.35))*ray*ed*cl(y/(h*.12),0,1);if(Math.random()>a*1.05)continue;const r=Math.random(),k=q<.35&&r<.75?C[0]:q<1&&r<.7?C[1]:C[2],i=(y*w+x)*4;for(let j=0;j<3;j++)d[i+j]=k[j];d[i+3]=165+80*a}}g.putImageData(im,0,0);return e});return aur}
 const nightfall=k=>k<2.4?0:cl((dark(k)-dark(0)*.45)/(dark(0)*.5),0,1);
-function auroraSky(q=cov){const A=auroraArt();const R=GR.R,cy=GR.oy,am=Math.min(2.15,W*.66/R),hh=Math.min(H*.50,R*.95);[1,0].forEach(n=>{const e=A[n],m=Math.ceil(2*am*R/15),sw=e.width/m,st=2*am/m,b=R+hh*(n?.20:.06)+cov*H*(W>700?.17:.13),dw=st*(b+hh*.35)+.6;c.globalAlpha=Math.min(1,q*(n?.80:1)*(.84+.16*Math.sin(t*.45+n*2.4)));
-    for(let i=0;i<m;i++){const a=-am+(i+.5)*st,y=cy-Math.cos(a)*(b+hh),x=fx+Math.sin(a)*b;if(y>H||x<-hh||x>W+hh)continue;c.save();c.translate(fx,cy);c.rotate(a);c.drawImage(e,i*sw,0,sw,e.height,-dw/2,-b-hh*.90-hh*.035*Math.sin(a*7+t*.5+n*2),dw,hh);c.restore()}});c.globalAlpha=1}
+function auroraSky(q,O){const A=auroraArt(),R=O.R,cy=O.top+O.R,tag=state==='intro'?'i':'';[1,0].forEach(n=>rigid('a'+tag+n,O,Math.min(1,q*(n?.80:1)*(.84+.16*Math.sin(t*.45+n*2.4))),Math.sin(t*.21+n*2.6)*.012,()=>{
+    const am=Math.min(2.15,W*.80/R),hh=tag?Math.min(H*.50,R*.95):R*.80,e=A[n],m=Math.ceil(2*am*R/15),sw=e.width/m,st=2*am/m,b=R+hh*(n?.20:.06)+(tag?H*(W>700?.17:.13):0),dw=st*(b+hh*.35)+.6;
+    for(let i=0;i<m;i++){const a=-am+(i+.5)*st,y=cy-Math.cos(a)*(b+hh),x=fx+Math.sin(a)*b;if(y>H*1.34||x<-W*.3-hh||x>W*1.3+hh)continue;c.save();c.translate(fx,cy);c.rotate(a);c.drawImage(e,i*sw,0,sw,e.height,-dw/2,-b-hh*.90-hh*.035*Math.sin(a*7+n*2),dw,hh);c.restore()}}))}
 function world(hz,k,d){ // 하늘, 달, 언덕, 땅
   blend(k,(i,a)=>{c.globalAlpha=a;tile(art[i].z,Math.round(hz)-1);tile(art[i].s,Math.round(hz-art[i].s.height));if(hz>art[i].s.height){c.fillStyle=PAL[i].sky[0];c.fillRect(0,0,W,hz-art[i].s.height+1)}});
-  if(state!=='dream'&&!plain){const q=Math.max(cov,nightfall(k)*(1-gone));if(q>.01)auroraSky(q)}
   c.fillStyle='#fff3df';const dk=dark(k);for(const [x,y,z,p] of plain?[]:STARS){const Y=y*hz*.92;if(z*.0+Y<4||state==='intro'&&false)continue;c.globalAlpha=(.22+.7*dk)*(.6+.4*Math.sin(t*1.3+p));c.beginPath();spark(x*W,Y,z*Math.min(1,U/240+.25));c.fill()}
   c.globalAlpha=1}
 function sun(hz,k,top){ // top: 해 가운데의 높이
   // 해는 뒤쪽 구름보다 앞, 앞쪽 구름 능선에 살짝 걸친다. 어떤 화면에서도 화면 밖으로 나가지 않는다
   let wide=W>700,dr=state==='dream',r=cl(H*(wide?.062:.046),18,72)*(dr?.8:1),mx=W*(dr?.5:wide?.79:.80),my=Math.max(r*1.75,top-r*.55);
   if(sunNow&&!dr)[mx,my,r]=sunNow;if(sunAt)[mx,my,r]=sunAt;if(cov&&!dr){const e=cov*cov*(3-2*cov);r=mix(r,H*(wide?.215:.135),e);mx=mix(mx,fx+H*.02,e);my=mix(my,hz-H*(wide?.075:.055),e)}
-  c.globalAlpha=1;c.save();c.translate(mx,my);c.rotate(calm?0:t*.05);c.drawImage(rays,-r*2.2,-r*2.2,r*4.4,r*4.4);c.restore();blend(k,(i,a)=>{c.globalAlpha=a;c.drawImage(art[i].d,mx-r,my-r,r*2,r*2)});c.globalAlpha=1}
+  c.globalAlpha=1;c.save();c.translate(mx,my);c.rotate(calm?0:t*.05);c.drawImage(rays,-r*rayLen,-r*rayLen,r*2*rayLen,r*2*rayLen);c.restore();blend(k,(i,a)=>{c.globalAlpha=a;c.drawImage(art[i].d,mx-r,my-r,r*2,r*2)});c.globalAlpha=1}
 const lay=document.createElement('canvas');function layer(s){if(lay.width!==s.width||lay.height!==s.height){lay.width=s.width;lay.height=s.height}const L=lay.getContext('2d');L.setTransform(1,0,0,1,0,0);L.globalAlpha=1;L.clearRect(0,0,lay.width,lay.height);return L}
-let puff=0,sunAt=null,sunNow=null,m27=-1,plain=false,nap=null,gone=0; // 잠들며 멀어지는 정도: 구름도 해도 행성과 함께 물러난다
+let puff=0,sunLow=null,rayLen=2.2,sunAt=null,sunNow=null,m27=-1,plain=false,nap=null,gone=0; // 잠들며 멀어지는 정도: 구름도 해도 행성과 함께 물러난다
 function sunWay(hz,k){ // 해의 길: 몇 마리째인지만으로 정해진다. 60마리가 하루
-  const wide=W>700,f=(k%4)/4,s=Math.pow(Math.max(0,Math.sin(Math.PI*f)),.32),r=cl(H*(wide?.062:.046),18,72)*(1.18-.18*s),noon=Math.min(H*(wide?.165:.19),Math.max(r*1.45,hz-r*1.15));return[W*mix(wide?.86:.84,.14,f),mix(H*1.15,noon,s),r]}
-const puffs=document.createElement('canvas');let PF=null;
-function clouds(O,hz,k){ // 구름은 자주 다시 그리지 않아도 언제나 행성의 중심과 크기에 맞물려 있다
-  const cy=O.top+O.R,mx=Math.ceil(W*.10),my=Math.ceil(H*.10),bs=state==='sleep'?.5:1,w=Math.ceil((W+2*mx)*bs),h=Math.ceil((H+2*my)*bs),s=PF?O.R/PF.R:0,lim=state==='sleep'?.10:.05;
-  if(!PF||PF.st!==state||puffs.width!==w||puffs.height!==h||Math.abs(Math.log(s))>lim&&!(state==='sleep'&&PF.whole&&s<1)||Math.abs(k-PF.k)>.03||PF.n--<=0&&state!=='sleep'||Math.hypot(fx-PF.x,(O.top-PF.top))>my*.7&&!(state==='sleep'&&PF.whole)||cov>0&&state==='play'){
-    if(puffs.width!==w||puffs.height!==h){puffs.width=w;puffs.height=h}const o=c;c=puffs.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,w,h);c.setTransform(bs,0,0,bs,mx*bs,my*bs);
-    const ref=W>700?H*1.15:H*.62,s0=mix(Math.min(1,O.R/ref),1,cov);if(state==='sleep'&&nap&&!nap.cs)nap.cs=[s0,O.R];hills(hz+5,k,2.7,-t*5,O.R,fx,state==='sleep'&&nap?nap.cs[0]*O.R/nap.cs[1]:s0);c=o;PF={R:O.R,x:fx,y:cy,top:O.top,k,n:14,st:state,whole:!O.cut&&fx-O.R*1.5>-mx&&fx+O.R*1.5<W+mx&&O.top-O.R*.5>-my&&cy+O.R*1.5<H+my}}
-  const q=O.R/PF.R;c.globalAlpha=1;c.save();c.translate(fx,cy);c.scale(q,q);c.translate(-PF.x,-PF.y);c.drawImage(puffs,-mx,-my,w/bs,h/bs);c.restore()}
+  const wide=W>700,f=(k%4)/4,s=Math.pow(Math.max(0,Math.sin(Math.PI*f)),.32),r=cl(H*(wide?.062:.046),18,72)*(1.18-.18*s),noon=Math.min(H*(wide?.165:.19),Math.max(r*1.45,hz-r*1.15));return[W*(wide?mix(.84,.11,f):mix(.775,.045,f)),mix(H*1.15,noon,s),r]}
+const RIG={};let rigBusy=-1,frameNo=0;
+function rigid(key,O,al,rot,paint,soft){ // 행성에 붙은 그림. 한 번 그려 두고 행성의 중심·크기·회전에 맞춰 옮기기만 한다
+  const cy=O.top+O.R,mx=Math.ceil(W*.34),my=Math.ceil(H*.34);let L=RIG[key];const s=L?O.R/L.R:1,ls=Math.log(s),stale=!L||L.W!==W||L.H!==H||!(L.whole&&s<1.15)&&(ls<-.27||ls>.18||Math.abs(rot-L.rot)*O.R>W*.18);
+  if(stale&&(!L||L.W!==W||L.H!==H||rigBusy!==frameNo||Math.abs(ls)>.4)){rigBusy=frameNo;const P=L&&L.W===W&&L.H===H?L:null,e=P?(P.spare||document.createElement('canvas')):L?L.c:document.createElement('canvas'),w=W+2*mx,h=H+2*my;if(e.width!==w||e.height!==h){e.width=w;e.height=h}const o=c;c=e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,w,h);c.setTransform(1,0,0,1,mx,my);c.translate(fx,cy);c.rotate(rot);c.translate(-fx,-cy);paint();c=o;
+    L=RIG[key]={c:e,old:P,spare:P&&P.c,at:t,R:O.R,x:fx,y:cy,W,H,rot,whole:!O.cut&&fx-O.R*1.35>-mx&&fx+O.R*1.35<W+mx&&O.top-O.R*.35>-my&&cy+O.R*1.35<H+my}}
+  const lay_=(L,al)=>{const q=O.R/L.R;c.globalAlpha=al;c.save();c.translate(fx,cy);c.rotate(rot-L.rot);c.scale(q,q);c.translate(-L.x,-L.y);c.drawImage(L.c,-mx,-my);c.restore()},f=L.old?cl((t-L.at)/.9,0,1):1;
+  if(L.old&&f<1&&t>=L.at){lay_(L.old,al*cl(2-2*f,0,1));lay_(L,al*cl(2*f,0,1))}else{L.old=null;lay_(L,al)}c.globalAlpha=1}
+let coverR=881;const cloudSize=R=>1.30*R/(W>700?H*2.35:W*1.8);
+function clouds(O,hz,k){ // 구름은 색마다 한 장씩. 시간이 흐르면 빛깔만 겹쳐 바뀐다
+  const rot=-Math.sin(t*.035)*.06,set=(tag,sc)=>(i,a)=>rigid('c'+tag+i,O,a,rot,()=>hills(O.top+5,i,2.7,0,O.R,fx,sc),tag===''&&O.R>(W>700?H*1.1:W*1.05));
+  if(state==='intro'){coverR=O.R;blend(k,set('i',1.22));return}blend(k,set('',cloudSize(O.R)));if(cov>.02)blend(k,(i,a)=>set('i',1.22*O.R/coverR)(i,a*cl(cov*1.3,0,1)))}
+const SKYS=[];function skies(hz,k){blend(k,(i,a)=>{let L=SKYS[i];if(!L||L.W!==W||L.H!==H||L.src!==art[i]){const e=document.createElement('canvas'),A=art[i];e.width=W;e.height=A.s.height+A.z.height;const o=c;c=e.getContext('2d',{alpha:false});tile(A.z,A.s.height-1);tile(A.s,0);c=o;L=SKYS[i]={c:e,W,H,src:A,up:A.s.height}}
+    c.globalAlpha=a;const y=Math.round(hz)-L.up;c.drawImage(L.c,0,y);if(y>0){c.fillStyle=PAL[i].sky[0];c.fillRect(0,0,W,y+1)}const b=y+L.c.height;if(b<H){c.fillStyle=PAL[i].sky[1];c.fillRect(0,b-1,W,H-b+1)}});c.globalAlpha=1}
+function twinkles(hz,k){c.fillStyle='#fff3df';const dk=dark(k);for(const[x,y,z,p]of STARS){const Y=y*hz*.92;if(Y<4)continue;c.globalAlpha=(.22+.7*dk)*(.6+.4*Math.sin(t*1.3+p));c.beginPath();spark(x*W,Y,z*Math.min(1,U/240+.25));c.fill()}c.globalAlpha=1}
 function hills(hz,k,d,px=0,Rc=Math.max(W,H)*1.5,cx=W/2,sc=1){ // 멀리 뜬 구름. sc: 카메라가 물러난 만큼 함께 작아지는 비율
   const M=W>700?[.250,.190]:[.175,.125],away=1-.72*gone,hh=n=>M[n]*H*sc,cy=hz+Rc,wide=W>700,vx=cx,vy=H*.55,shrink=(x,y)=>[vx+(x-vx)*away,vy+(y-vy)*away];
-  const dawn=()=>{sunNow=null;sun(hz,k,hz-H*(plain?(wide?.17:.15):float?.17:.085))};if(state==='dream'&&plain)dawn();
-  const F=1;if(F>.01)for(const[n,q0]of puff>.02&&state!=='dream'?W>700?[[0,1],[1,1],[1,.82],[0,.70],[1,.55]]:[[0,1],[1,1],[1,.80]]:[[0,1],[1,1]]){const h=hh(n)*(q0<1?1.25:1),R=(Rc-3)*q0,s=h/Rc<.16?30:15,wd=s*sc,step=wd/R,m=R>W*.75?Math.min(1.5,(W*.62+Math.abs(cx-W/2)+h)/R*1.2):Math.PI,off=px*(n?.5:.28)+n*430+(1-q0)*3100,fr=((off%s)+s)%s,i0=Math.floor(off/s),N=Math.ceil(m/step),w=wd*(1+h/R)+1.2;
-    if(q0===1&&n===1||q0<1){c.save();c.beginPath();c.arc(cx,cy,R+1,0,TAU);c.clip();(q0===1||q0===.70)&&mistSea(hz,k,F*(q0<1?puff:1));c.restore()}blend(k,(i,a)=>{a*=F*(q0<1?puff:1);if(a<.03)return;const e=art[i].b[n],o=c,M0=c.getTransform();if(a<.985){const L=layer(c.canvas);L.setTransform(M0);c=L}c.globalAlpha=1;for(let q=-N;q<=N;q++){if(state!=='dream'){const A=(q-fr/s)*step,S=Math.sin(A),C=Math.cos(A),x1=cx+S*(R+h),y1=cy-C*(R+h),x0=cx+S*R,y0=cy-C*R,g=GR.R*.97-wd;if(y1>H*1.1+30&&y0>H*1.1+30||x1<-W*.1-wd-30&&x0<-W*.1-wd-30||x1>W*1.1+wd+30&&x0>W*1.1+wd+30||Math.hypot(x1-fx,y1-GR.oy)<g&&Math.hypot(x0-fx,y0-GR.oy)<g)continue}const sx=(((q+i0)%(1500/s))+1500/s)%(1500/s)*s;c.save();c.translate(cx,cy);c.rotate((q-fr/s)*step);c.drawImage(e,sx,0,s,Math.min(e.height,(h+14)/sc),-w/2,-R-h,w,Math.min(e.height*sc,h+14));c.restore()}if(c!==o){const L=c;c=o;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(L.canvas,0,0);c.restore()}});
+  const dawn=()=>{sunNow=null;sun(hz,k,hz-H*(plain?(wide?.17:.15):float?.17:.085))};if(state==='dream'&&plain&&!sunLow&&!float)dawn();
+  const F=1;if(F>.01)for(const[n,q0]of puff>.02&&state!=='dream'?W>700?[[0,1],[1,1],[1,.82],[0,.70],[1,.55]]:[[0,1],[1,1],[1,.80]]:[[0,1],[1,1]]){const h=hh(n)*(q0<1?1.25:1),R=(Rc-3)*q0,s=h/Rc<.16?30:15,wd=s*sc,step=wd/R,m=R>W*1.05?Math.min(1.5,(W*.92+Math.abs(cx-W/2)+h)/R*1.25):Math.PI,off=px*(n?.5:.28)+n*430+(1-q0)*3100,fr=((off%s)+s)%s,i0=Math.floor(off/s),N=Math.ceil(m/step),w=wd*(1+h/R)+1.2;
+    if(q0===1&&n===1||q0<1){c.save();c.beginPath();c.arc(cx,cy,R+1,0,TAU);c.clip();(q0===1||q0===.70)&&mistSea(hz,k,F*(q0<1?puff:1));c.restore()}blend(k,(i,a)=>{a*=F*(q0<1?puff:1);if(a<.03)return;const e=art[i].b[n],o=c,M0=c.getTransform();if(a<.985){const L=layer(c.canvas);L.setTransform(M0);c=L}c.globalAlpha=1;for(let q=-N;q<=N;q++){if(state!=='dream'){const A=(q-fr/s)*step,S=Math.sin(A),C=Math.cos(A),x1=cx+S*(R+h),y1=cy-C*(R+h),x0=cx+S*R,y0=cy-C*R,g=GR.R*.97-wd;if(y1>H*1.36+30&&y0>H*1.36+30||x1<-W*.36-wd-30&&x0<-W*.36-wd-30||x1>W*1.36+wd+30&&x0>W*1.36+wd+30||Math.hypot(x1-fx,y1-GR.oy)<g&&Math.hypot(x0-fx,y0-GR.oy)<g)continue}const sx=(((q+i0)%(1500/s))+1500/s)%(1500/s)*s;c.save();c.translate(cx,cy);c.rotate((q-fr/s)*step);c.drawImage(e,sx,0,s,Math.min(e.height,(h+14)/sc),-w/2,-R-h,w,Math.min(e.height*sc,h+14));c.restore()}if(c!==o){const L=c;c=o;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(L.canvas,0,0);c.restore()}});
   }
   if(F>.01&&puff<=.02||state==='dream'){c.save();c.beginPath();c.arc(cx,cy,Rc-2,0,TAU);c.clip();mistSea(hz,k,F);c.restore()}if(state==='dream'&&!plain)dawn();c.globalAlpha=1}
 function land(hz,k,P,rim){ // 땅: 둥근 테두리 안에만 칠한다
@@ -420,19 +428,18 @@ const resting=(f,x,y,w)=>{const L=w*(c===c0?D:2)>540&&IM['sit-l'];if(L){const[a,
 const mob=i=>[((i*.6180+.13)%1),((i*.4142+.37)%1),((i*.7321+.21)%1)];
 let float=false;
 let egg=null;
-let yearBox=null;const YEAR=(()=>{ // 숫자의 획을 따라 난 발굽 자국. [x, y, 방향], 숫자 높이가 1
-  const arc=(x,y,a,b,p,q,n=26)=>Array.from({length:n},(_,i)=>{const u=mix(p,q,i/(n-1))*Math.PI/180;return[x+Math.cos(u)*a,y+Math.sin(u)*b]}),two=[...arc(.31,.27,.27,.25,195,385),[.42,.52],[.05,.98],[.62,.98]],zero=arc(.32,.5,.30,.48,-90,270,60),seven=[[.02,.03],[.62,.03],[.44,.40],[.24,.98]],out=[];let X=0;
-  for(const[P,w]of[[two,.86],[zero,.88],[two,.84],[seven,.64]]){let left=0;const S=.128;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],l=Math.hypot(x-a,y-b);let d=left;while(d<l){out.push([X+mix(a,x,d/l),mix(b,y,d/l),Math.atan2(y-b,x-a)]);d+=S}left=d-l}X+=w}return out.map(([x,y,a])=>[x-X/2+.01,y-.5,a])})();
-function year27(){ // 하늘은 그대로 두고, 눈밭에 붉은 발자국으로 2027을 찍는다
-  yearBox=null;if(!egg||egg.k!==27)return;const T=t-egg.t;if(T<0||T>7.6)return;const wide=W>700,h=wide?H*.185:W*.235,x0=wide?W*.645:W*.5,y0=wide?H*.775:H*.615,w=h*1.62;yearBox=[x0-w-10,y0-h*.62,x0+w+10,y0+h*.75];
-  const out=cl((T-6.7)/.9,0,1),R=Math.max(GR.R*.9,W*.5),n=YEAR.length;c.fillStyle='#c23a22';for(let i=0;i<n;i++){const e=cl((T-.25-i/n*2.3)/.16,0,1);if(!e)break;const[u,v,a]=YEAR[i],s=h*.062*(1+.5*(1-e)),side=(i%2?1:-1)*h*.012,X=x0+u*h-Math.sin(a)*side,dx=X-x0,Y=y0+v*h*.92+dx*dx/(2*R)+Math.cos(a)*side;
-    c.save();c.translate(X,Y);c.rotate(a);c.scale(1,.86);c.globalAlpha=e*(1-out)*.92;c.beginPath();for(const d of[-1,1]){c.moveTo(s*1.0,d*s*.18);c.quadraticCurveTo(s*.4,d*s*.95,-s*.75,d*s*.72);c.quadraticCurveTo(-s*.95,d*s*.25,-s*.5,d*s*.16);c.closePath()}c.fill();c.restore()}c.globalAlpha=1}
-
-function orbit(back){ // 붉은 양 열두 마리가 금빛 별가루를 타고 행성 둘레를 돈다
-  if(!egg||egg.k!==207)return;const m=(t-egg.t)/11;if(m>1||m<0)return;const x=GR.cut?fx:GR.mx,y=GR.cut?GR.oy:GR.my,R=GR.cut?GR.R:GR.rx,q=cl(m/.14,0,1)*cl((1-m)/.12,0,1),e=q*q*(3-2*q),A=-.20,rx=R*mix(1.02,1.42,e),ry=R*.36;
-  for(let j=0;j<60;j++){const a=j/60*TAU+t*.55,s=Math.sin(a);if((s<0)!==back)continue;const X=Math.cos(a)*rx,Y=s*ry;c.globalAlpha=e*(.45+.4*Math.sin(t*4+j*2));c.fillStyle='#ffd27a';c.beginPath();spark(x+X*Math.cos(A)-Y*Math.sin(A),y+X*Math.sin(A)+Y*Math.cos(A)+R*.13,R*(.014+.012*HS(j+3)));c.fill()}
-  for(let j=0;j<12;j++){const a=j/12*TAU+t*.55,s=Math.sin(a);if((s<0)!==back)continue;const X=Math.cos(a)*rx,Y=s*ry;c.globalAlpha=e;drift1(j,x+X*Math.cos(A)-Y*Math.sin(A),y+X*Math.sin(A)+Y*Math.cos(A)+Math.sin(t*2+j*1.9)*R*.03,R*(.40+.09*s)*mix(.3,1,e),Math.sin(t*1.3+j)*.18,t)}c.globalAlpha=1}
-function surprise(k){egg={k,t:peek?Math.max(t,peek.t+peek.l):t};const N=k===27?[523,659,784,1047,1319,1568]:[392,523,659,784,1047,1319,1568,2093];N.forEach((f,i)=>{tone(f,.9,.10,'triangle',i*.11);tone(f*2,.7,.03,'sine',i*.11+.04)});say('')}
+const D27={};function digit27(ch){ // 숫자를 별가루 점으로
+  if(D27[ch])return D27[ch];const e=document.createElement('canvas');e.width=e.height=120;const g=e.getContext('2d');g.font='400 118px Hahmlet,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,60,64);const d=g.getImageData(0,0,120,120).data,P=[];for(let y=0;y<120;y+=4)for(let x=(y/4%2)*2;x<120;x+=4)if(d[(y*120+x)*4+3]>70)P.push([(x-60)/90,(y-60)/90]);return D27[ch]=P}
+const during27=()=>egg&&egg.k===27&&t>=egg.t&&t<egg.t+7.6;
+function year27(){ // 27마리째, 해는 제 길을 가다 마침 0의 자리에 와 있다. 나머지 숫자만 별가루로 돋는다
+  if(!during27()||!sunNow)return;const T=t-egg.t,a=cl(T/.75,0,1),out=cl((T-6.3)/1.3,0,1),[x,y,r]=sunNow,f=W>700?1:.90,Z=r*3.0*f,from=proj(0,0,.8)||[x,y];c.fillStyle=dark(cam.k)<.5?'#d8432a':'#ffb454';let n=0;
+  for(const[ch,dx]of[['2',-2.95],['2',2.95],['7',4.98]])for(const[u,v]of digit27(ch)){n++;const h=HS(n*1.7),e=1-Math.pow(1-cl(a*1.7-h*.7,0,1),3);if(!e)continue;const X=x+dx*r*f+u*Z,Y=y+v*Z,tx=mix(from[0]+(HS(n+9)-.5)*r*2,X,e),ty=mix(from[1],Y,e)-Math.sin(e*Math.PI)*r*(1+h)+out*out*r*(3+5*h),tw=calm?0:Math.sin(t*3+n*2.3);
+    c.globalAlpha=cl(e*3,0,1)*(1-out)*(.90+.10*tw);c.beginPath();spark(tx+out*(h-.5)*r*2,ty,Z*(.046+.008*tw+.010*h));c.fill()}c.globalAlpha=1}
+function orbit(back){ // 207: 붉은 양 열두 마리가 금빛 별가루를 끌며 언덕 위 하늘을 아치로 건너간다
+  if(!back||!egg||egg.k!==207)return;const T=t-egg.t;if(T<0||T>12)return;const wide=W>700,x=fx,R=GR.R,top=GR.oy-GR.R,RR=R+Math.min(H*(wide?.26:.20),top-H*.13),am=Math.min(1.5,Math.asin(cl((W*.62)/RR,0,.98))),z=wide?H*.17:W*.25,gap=z*.92/RR,sp=(2*am+12*gap)/11.4;
+  c.fillStyle='#ffb02e';for(let i=0;i<150;i++){const a=-am+HS(i+11)*2*am,u=(T*sp-am-a)/gap;if(u<0||u>13.5)continue;const w=(HS(i+31)-.5)*z*.9,e=cl(u*2,0,1)*cl((13.5-u)/2,0,1);c.globalAlpha=e*(.55+.4*Math.sin(t*4+i*2));c.beginPath();spark(x+Math.sin(a)*(RR+w),GR.oy-Math.cos(a)*(RR+w)+u*z*.012,z*(.025+.045*HS(i+51)));c.fill()}
+  for(let j=11;j>=0;j--){const a=-am+T*sp-j*gap;if(a<-am-.2||a>am+.3)continue;const r_=RR+Math.sin(t*2.2+j*1.9)*z*.10;c.globalAlpha=1;drift1([4,2,8,1][j%4],x+Math.sin(a)*r_,GR.oy-Math.cos(a)*r_,z*(.86+.14*HS(j+5)),a+Math.sin(t*1.7+j)*.10,t)}c.globalAlpha=1}
+function surprise(k){if(peek)peek.l=Math.min(peek.l,Math.max(.1,t-peek.t+.18));mist=null;egg={k,t};const N=k===27?[523,659,784,1047,1319,1568]:[392,523,659,784,1047,1319,1568,2093];N.forEach((f,i)=>{tone(f,.9,.10,'triangle',i*.11);tone(f*2,.7,.03,'sine',i*.11+.04)});say('')}
 const FL=5;function drift1(i,x,y,z,a,T){const n=IM.fl.width/FL;c.save();c.translate(x,y);c.rotate(a);if(i%4===2)c.scale(-1,1);c.drawImage(IM.fl,(i%10%FL)*n,Math.floor((i%10)/FL)*n,n,n,-z/2,-z/2,z,z);c.restore()}
 const HEAP={"p02":[1.294,0.958],"p03":[1.441,1.066],"p04":[1.558,1.153],"p05":[1.667,1.234],"p06":[1.511,1.114],"p07":[1.818,1.296],"p08":[1.987,1.386],"p09":[1.992,1.474],"p10":[2.266,1.257],"p11":[2.241,1.458],"p12":[2.119,1.352],"p13":[2.102,1.492],"p14":[2.475,1.831],"p15":[2.539,1.699],"p16":[2.47,1.422],"p17":[2.523,1.554],"p18":[2.342,1.667],"p19":[2.579,1.819],"p20":[2.314,1.695],"q24":[3.038,2.01],"q36":[3.195,2.092]},heapOf=n=>n<=20?'p'+String(n).padStart(2,'0'):n<30?'q24':'q36';
 const fetchHeap=n=>{const h=heapOf(n);if(n>1&&n<50&&!IM[h])load(h,'sleep-'+h).catch(()=>{})}; // 필요한 더미 한 장만 미리 부른다
@@ -453,7 +460,7 @@ function ending(p,T,card){
   tintShadow(float?2:1); // 20마리까지는 센 만큼 쌓여 자고, 그다음은 무리 지어 자고, 50마리부터는 하늘에 뜬다. p: 옆으로 팬하는 정도
   const wide=W>700,pile=count<=20,k=float?2:1,hz=H*(float?(wide?.86:.80):(wide?.60:.585)),PR=Math.max(W,H)*(wide?.98:.88),turn=p*1.25,off=0,n=Math.max(1,Math.min(count,wide?56:34));world(hz,k,2.6);
   c.fillStyle=count===207?'#ffb02e':'#fff3df';for(let i=0;i<(count===207?120:card?0:Math.min(120,count));i++){const[a,b]=mob(i+3);if(card&&Math.pow(b,1.2)*hz*.86<H*.36)continue;c.globalAlpha=.5+.3*Math.sin(T*1.6+i);c.beginPath();spark(a*W,Math.pow(b,1.2)*hz*.86,(3+(i*7%5)*1.4)*(count===207?1.9:1));c.fill()}
-  c.globalAlpha=1;hills(hz+4,k,2.7,-p*PR*1.2,PR);{const P=new Path2D;P.arc(W/2,hz+PR,PR,0,TAU);land(hz,k,P,.4)}
+  c.globalAlpha=1;if(card&&!float){const h=heapOf(count),im=IM[h];let top=H*.80-H*.33*.62;if(count>1&&im){const[sw,sh]=HEAP[h],u=Math.min(W*.94/sw,H*.40/sh,H*.24);top=H*.835+sh*u*.05-sw*u*im.height/im.width}sunLow=[W*.5+(count>1?W*.055:-W*.03),Math.min(top+H*.036,hz+H*.004),H*.058]}hills(hz+4,k,2.7,-p*PR*1.2,PR,W/2,card?1.5:1.22);if(card&&float){sunAt=[W*.455,H*.503,H*.112];rayLen=1.92;sun(hz,k,0);rayLen=2.2;sunAt=null}if(sunLow){sunAt=sunLow;sun(hz,k,0);sunAt=sunLow=null}{const P=new Path2D;P.arc(W/2,hz+PR,PR,0,TAU);land(hz,k,P,.4)}
   c.save();c.translate(W/2,hz+PR);c.rotate(turn);c.translate(-W/2,-hz-PR); // 여기부터는 행성과 함께 돈다
   {const f=wide?1:.62,far=float?[[-.335,10,.105],[-.245,0,.085],[.225,3,.095],[.285,11,.055],[.335,10,.12]]:[[-.505,0,.165],[-.425,10,.205],[-.365,10,.135],[-.315,8,.045],[.285,11,.095],[.345,3,.165],[.41,2,.04],[.455,10,.20],[.525,0,.15]],
       out=[[-.60,10,.18],[-.68,3,.15],[-.76,0,.15],[.62,12,.03],[.70,10,.19],[.80,5,.18],[.95,0,.17],[1.1,10,.19],[1.3,3,.17]],nearby=float?[]:[[-.300,9,.070,.125],[.315,8,.058,.090],[-.43,7,.050,.060],[.43,6,.050,.050]];
@@ -474,7 +481,7 @@ function pace(ms){if(state!=='play'&&state!=='intro'||document.hidden)return;slo
 let arcKey='';
 function arcTitle(O){ // 제목은 행성의 곡선을 따라 앉는다. 창 크기가 바뀌는 동안에도 계속 따라간다
   const k=[W,H,fx,O.top,O.R].map(v=>Math.round(v*2)).join();if(k===arcKey)return;arcKey=k;const wide=W>700,cy=O.top+O.R,f=wide?Math.min(W*.066,H*.125):Math.min(W*.148,H*.078),line=(id,R)=>{const a=Math.min(1.35,W*.62/R),x=Math.sin(a)*R,y=cy-Math.cos(a)*R;$(id).setAttribute('d',`M${fx-x} ${y}A${R} ${R} 0 0 1 ${fx+x} ${y}`)},R=O.R-f*.92-H*(wide?.066:.050);
-  line('ap',R);line('aq',Math.max(f*1.6,R-f*1.26));$('t1').textContent=wide?'좋은 한 해가 될 거양':'좋은 한 해가';$('t2').textContent=wide?'':'될 거양';$('arc').querySelectorAll('text').forEach(e=>e.style.fontSize=f+'px');arcButton(cy)}
+  line('ap',R);line('aq',Math.max(f*1.6,R-f*1.26));$('t1').textContent=wide?'좋은 한 해가 될 거양':'좋은 한 해가';$('t2').textContent=wide?'':'될 거양';$('arc').querySelectorAll('text').forEach(e=>{e.style.fontSize=f+'px';e.style.letterSpacing=wide?'':'-.045em';e.style.wordSpacing=wide?'':'-.06em'});arcButton(cy)}
 let arcW=0,arcH=0;
 const label=s=>{$('gt').textContent=s;$('go').setAttribute('aria-label',s)};
 function arcButton(cy){ // 시작 버튼: 제목과 같은 중심을 도는 띠
@@ -486,14 +493,13 @@ function draw(){
     const e=cl((dream-.5)/2.8,0,1),pan=1-(1-Math.pow(1-e,3));ending(Math.max(0,1-(e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2)),dream);snowfall(dream);
     c.globalAlpha=Math.max(0,1-dream/1.6);if(c.globalAlpha){c.fillStyle='#39427f';c.fillRect(0,0,W,H)}c.globalAlpha=1;return}
   tintShadow(cam.k);const O=limb();ground(O);if(state==='intro'&&t>.05)arcTitle(O);const hz=O.top,k=cam.k,d=2.7,far=cl(Math.log(cam.u)/Math.log(MINU()),0,1),P=herd.map(pose).sort((a,b)=>a.X-b.X),base=Math.min(O.edge,hz+H*.16);
-  const mv=state==='sleep'?gone<1&&bgN%3===0:Math.abs(cam.u/bgU-1)>.03||Math.abs(fx-bgX)>5||Math.abs(cam.k-bgK)>.02||cov>0&&state==='play';const bs=state==='sleep'?.5:1,bw=Math.ceil(W*bs),bh=Math.ceil((H+48)*bs);if(bgN--<=0||mv||Math.abs(hz-bgY)>20||bg.width!==bw||bg.height!==bh){if(bg.width!==bw||bg.height!==bh){bg.width=bw;bg.height=bh}
-    const o=c;c=bg.getContext('2d',{alpha:false});c.setTransform(bs,0,0,bs,0,24*bs);c.globalAlpha=1;world(mix(hz,H*.80,far*far*(3-2*far)),k,d);c=o;bgN=state==='play'?9:5;bgY=hz;bgU=cam.u;bgX=fx;bgK=cam.k}
-  c.drawImage(bg,0,Math.round(hz-bgY)-24,bw/bs,bh/bs);sunNow=sunWay(hz,k);constellations(hz);comet(hz,t);
+  frameNo++;const hs=mix(hz,H*.90,far*far*(3-2*far));skies(hs,k);{const q=Math.max(cov,nightfall(k))*(1-gone);if(q>.01)auroraSky(q,O)}twinkles(hs,k);
+  sunNow=sunWay(hz,k);constellations(hz);comet(hz,t);
   clouds(O,hz,k);sun(hz,k,0); // 해는 언제나 구름 앞, 행성 뒤
   gather();for(const e of BACKS)put(e,k,'#000');c.globalAlpha=1;
   const seen=p=>facing(p.X-(p.back||0),p.Y||0)>0;for(const p of P)if(!seen(p))sprite(p);
-  orbit(true);land(hz,k,O.P,.25+.6*far);
-  c.lineCap='round';const ink=tone3(k,'ink',.5);prints(ink);year27();
+  year27();orbit(true);land(hz,k,O.P,.25+.6*far);
+  c.lineCap='round';const ink=tone3(k,'ink',.5);prints(ink);
   for(const [X,Y,s,m] of tufts){const q=proj(X,Y,0);if(!q||q[2]>4||facing(X,Y)<.06||q[0]<-60||q[0]>W+60||q[1]>H+60||quiet(q[0],q[1]))continue;const z=s*U*Math.min(q[2],2.2);if(z<1)continue;
     c.save();c.translate(q[0],q[1]);c.rotate(stance(q[0],q[1])[0]);c.strokeStyle=ink;c.lineWidth=Math.max(.7,z*.155);c.beginPath();if(m>2)for(let j=0;j<=70;j++){const a=j*.1257,k=z*(.08+j*.01029);c[j?'lineTo':'moveTo'](Math.cos(a)*k,-z*.7+Math.sin(a)*k)}
     else for(const a of[-.8,-.35,.1,.6]){c.moveTo(a*z*.4,0);c.quadraticCurveTo(a*z*.6,-z*.7,a*z*1.5,-z*(1.25-Math.abs(a)*.6))}c.stroke();c.restore()}
@@ -513,18 +519,18 @@ function draw(){
   snowfall(t);
   if(nod>0){c.globalAlpha=Math.sin(Math.min(1,nod)*Math.PI)*.62;c.fillStyle='#0c0a1c';c.fillRect(0,0,W,H);c.globalAlpha=1}
   if(state==='sleep'){c.globalAlpha=cl((t-endAt-1.700)/1.1,0,1);c.fillStyle='#39427f';c.fillRect(0,0,W,H);c.globalAlpha=1}}
-const FLAT=26;let cov=1;const VIEW={d:2.7,u:1,r:5.5},COVER=()=>W>700?.74:.86;
-const MINU=()=>W>700?.30:.42,farAt=n=>{if(n<=60){const x=n/60;return x*x*(3-2*x)*.75+x*.25}return mix(.40,1,Math.pow(.5+.5*Math.cos((n-60)/60*TAU),1.3))}; // 60마리에 행성이 다 보이고, 그 뒤로는 하루에 한 번씩 다가왔다 물러난다
+const FLAT=17;let cov=1;const VIEW={d:2.7,u:1,r:5.5},COVER=()=>W>700?.74:.86;
+const MINU=()=>W>700?.47:.58,farAt=n=>{if(n<=60){const x=Math.min(1,n/50);return x*x*(3-2*x)*.75+x*.25}return mix(.40,1,Math.pow(.5+.5*Math.cos((n-60)/60*TAU),1.3))}; // 60마리에 행성이 다 보이고, 그 뒤로는 하루에 한 번씩 다가왔다 물러난다
 function camera(dt){
   {const q=state==='sleep'?cl((t-endAt)/1.7,0,1):0;gone=q*q*(3-2*q)}
   cov=state==='intro'?1:cov*Math.exp(-dt*2.6);if(cov<.002)cov=0;
   // 행성도 울타리도 양도 크기는 그대로. 카메라가 뒤로 물러나는 만큼(d=2.7/u) 모두 함께 작아진다
-  const g=state==='play'?(egg&&egg.k===207&&t>egg.t&&t<egg.t+9.5?1:farAt(count)):0,ph=state==='intro'?0:state==='sleep'?cam.k:count/15;cam.k+=(ph-cam.k)*Math.min(1,dt*1.4);nod=Math.max(0,nod-dt*1.7);
+  const g=state==='play'?farAt(count):0,ph=state==='intro'?0:state==='sleep'?cam.k:count/15;cam.k+=(ph-cam.k)*Math.min(1,dt*1.4);nod=Math.max(0,nod-dt*1.7);
   const min=MINU(),to=state==='intro'?COVER():Math.exp(Math.log(min)*g)*(nod>.35?.94:1),q=Math.min(1,dt*(nod>0?3.4:state==='play'&&t<2.4?2.6:1.3));
   if(state==='sleep'){if(!nap)nap={u:cam.u,y:cam.y,x:fx,r:cam.r};const p=cl((t-endAt)/2.7,0,1),e=p*p*(3-2*p),m=cl((t-endAt)/1.9,0,1),s=m*m*(3-2*m);cam.u=Math.exp(mix(Math.log(nap.u),Math.log(.012*VIEW.r/cam.r),e));cam.d=VIEW.d/cam.u;cam.y=mix(nap.y,H*.5-fy-Math.min(H*.34,.94*cam.r*U*cam.u),s);fx=mix(nap.x,W/2,s);return}nap=null;
   cam.u=Math.exp(mix(Math.log(cam.u),Math.log(to),q));cam.d=VIEW.d/cam.u;
   {const y=cl(count/60,0,1),R1=state==='play'?Math.exp(mix(Math.log(FLAT),Math.log(VIEW.r),y*y*(3-2*y))):VIEW.r;cam.r=Math.exp(mix(Math.log(cam.r),Math.log(R1),Math.min(1,dt*(state==='play'&&t<2.4?3:1.3))))}
-  const far=state==='intro'?0:cl(Math.log(cam.u)/Math.log(min),0,1);cam.y=state==='intro'?H*(W>700?-.115:-.045):(H*(W>700?.59:.50)-.94*VIEW.r*U*cam.u-fy)*far*far*(3-2*far);if(state!=='intro')cam.y=Math.max(cam.y,1.66*U*cam.u+14-fy);
+  const far=state==='intro'?0:cl(Math.log(cam.u)/Math.log(min),0,1);cam.y=state==='intro'?H*(W>700?-.115:-.045):mix(cam.y,-H*(W>700?.045:.03)*far,Math.min(1,dt*2));if(state!=='intro')cam.y=Math.max(cam.y,1.66*U*cam.u+14-fy);
   if(W>700)fx+=(W*(state==='intro'?(W>700?.5:.5):mix(.62,.54,far))-fx)*Math.min(1,dt*1.9)}
 
 /* ── 장식 획: 내려갈 때 굵고 올라갈 때 가는 펜글씨 ─── */
@@ -562,7 +568,7 @@ const SCALE=[261.6,293.7,329.6,392,440,523.3,440,392,329.6,392,293.7,261.6]; // 
 /* ── 게임 ─────────────────────────────────────── */
 $('win').innerHTML='<div><span>'.concat('<i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>','</span></div>').repeat(3);
 const cols=[...$('win').querySelectorAll('span')],show=n=>String(Math.min(999,n)).padStart(3,'0').split('').forEach((d,i)=>cols[i].style.transform=`translateY(${-10*d}%)`);
-const say=s=>{const e=$('say');e.style.color=(dark(cam.k)<.42||W>700&&cam.u<.55)&&!nod?'#2a2050':'';e.textContent=s;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
+const say=s=>{if(s&&W<=700&&egg&&egg.k===27&&t<egg.t+7.4)s='';const e=$('say');e.style.color=(dark(cam.k)<.42||W>700&&cam.u<.55)&&!nod?'#2a2050':'';e.textContent=s;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
 let beat=[],mist=null;
 function spawn(){
   const n0=made,n=pre?6:made,q=Math.min(1,n/90),base=(1+.12*farAt(n0))*Math.max(SET.floor,mix(SET.gap[0],SET.gap[1],q)-Math.max(0,n-90)*.0022),x=Math.random();
@@ -579,6 +585,7 @@ const goodNow=()=>count<3||pre?.34:mix(SET.good[0],SET.good[1],Math.min(1,made/1
 
 const secret=n=>n===27||n===207?n:0;let pre=0,typed='';addEventListener('keydown',e=>{if(state!=='intro'||!/^[0-9]$/.test(e.key)||$('go').disabled)return;typed=(typed+e.key).slice(-3);const n=secret(+typed)||secret(+typed.slice(-2));if(n){typed='';begin(n)}});
 function begin(peekAt){
+  setTimeout(()=>{digit27('2');digit27('7')},900);
   pre=secret(+peekAt)||(state==='intro'?secret(+(location.search.match(/\d+/)||[0])[0]):0);
   unlock();music(1);
   herd=[];sky=[];figs=[];mist=null;peek=null;beat=[];cam.v=0;$('dlg').open&&$('dlg').close();$('tally').classList.remove('off');$('lives').classList.remove('off');made=count=perfect=run=bestRun=0;lives=SET.lives;nod=0;free=3;showLives();t=0;safe=0;egg=null;lead=-99;cam.k=0;if(cam.u<COVER()-.02){cam.u=VIEW.u;cam.d=VIEW.d;cam.r=VIEW.r;cam.y=0}$('home').hidden=false;$('fade').classList.remove('go');next=4.4;wake=0;show(0);$('intro').hidden=$('end').hidden=true;state='play';if(pre){made=count=pre-2;show(count);cam.k=count/15;cam.u=Math.exp(Math.log(MINU())*farAt(count));cam.d=VIEW.d/cam.u;cam.r=Math.exp(mix(Math.log(FLAT),Math.log(VIEW.r),(y=>y*y*(3-2*y))(cl(count/60,0,1))));cov=0}$('tally').focus({preventScroll:true})}
@@ -610,30 +617,33 @@ $('home').onclick=$('hm').onclick=()=>{enterIntro();$('go').focus({preventScroll
 const HOSTED=!window.claude,LINK=HOSTED?location.href.split(/[?#]/)[0]:'https://claude.ai/artifact/GaTwF9WZxro7Yx95jazR8e';let blob=null,url='',dl=null;
 let kind=0;
 let blobs=[],cards=[];
+const CLOUDX=300;function poster(){ // 메인 포스터의 그림. 숫자, 해, 양이 서로 걸리지 않게 위에서 아래로 차례로 앉힌다
+  const hz=606,Q=IM.poster;sunAt=[270,362,80];world(hz,1,2.2);c.globalAlpha=1;sunLow=1;hills(hz+4,1,2.7,3100,undefined,undefined,2.05);hills(hz+4,1,2.7,1900,undefined,undefined,1.30);sunLow=null;rayLen=1.92;sun(hz,1,0);sunAt=null;rayLen=2.2;land(hz,1,null,.35);c.globalAlpha=.36;c.drawImage(shadowIm,158,604,220,40);c.globalAlpha=1;
+  if(Q){const h=232,w=h*Q.width/Q.height;c.drawImage(Q,268-w/2,574-h,w,h)}else{const n=IM.jump.width/6;c.drawImage(IM.jump,(9%6)*n,n,n,n,110,356,318,318)}}
 function resultCard(){ // 0 오늘 밤 기록(엔딩과 같은 장면), 1 나의 2027, 2 메롱. 세 장을 한 번에 그린다
   const old=c,kt=t,kf=fx,fl=float,out=[];
   const S='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',B='Hahmlet,AppleMyungjo,Batang,serif',F=(z,f)=>c.font=`${z}px ${f}`,L=twoLines(wishNow);
   const wish=(y,max,wd,col)=>{F(100,B);const m=Math.min(max,wd/Math.max(...L.map(s=>c.measureText(s).width))*100);F(m,B);c.fillStyle=col;L.forEach((s,i)=>c.fillText(s,270,y+i*m*1.17));return m};
-  try{plain=true;sizeTo(540,675);U=190;D=2;for(let kind=0;kind<3;kind++){const e=document.createElement('canvas');e.width=1080;e.height=1350;c=e.getContext('2d');out.push(e);c.setTransform(2,0,0,2,0,0);c.textAlign='center';c.textBaseline='alphabetic';
+  try{plain=true;sizeTo(540,799);U=190;D=2;for(let kind=0;kind<3;kind++){const e=document.createElement('canvas');e.width=1080;e.height=1598;c=e.getContext('2d');out.push(e);c.setTransform(2,0,0,2,0,0);c.textAlign='center';c.textBaseline='alphabetic';
     const NAME='좋은 한 해가 될 거양',mid=()=>{c.textAlign='center';c.textBaseline='alphabetic'},sky=(L,col)=>{c.fillStyle=col;for(const[x,y,z,a]of L){c.globalAlpha=a;c.beginPath();spark(x,y,z);c.fill()}c.globalAlpha=1};
-    if(kind===0){ending(0,40,1);sky([[34,62,7,.8],[506,92,8,.85],[62,214,5,.6],[486,226,6,.7],[30,300,8,.75],[508,322,5,.6],[118,262,4,.5],[414,276,5,.6]],'#fff6e6');mid();const ink=float?'#2a2050':'#fff3df';c.fillStyle=ink;F(23,B);c.fillText(NAME,270,50);wish(114,54,430,ink);
-      mid();c.fillStyle='#1b2050';for(const[x,v,l]of[[74,count,'센 양'],[466,bestNow,'최고 기록']]){F(62,B);c.fillText(v,x,616);F(13,S);c.fillText(l,x,638)}F(40,B);c.fillText('2027',270,628)}
-    if(kind===1){sunAt=[270,362,94];const hz=486;world(hz,1,2.2);c.globalAlpha=1;hills(hz+4,1,2.7,300);sunAt=null;land(hz,1,null,.35);sky([[30,300,8,.85],[88,338,5,.65],[60,392,4,.5],[508,296,6,.75],[462,344,9,.85],[492,404,5,.6],[150,298,4,.5],[404,300,4,.5]],'#fff6e6');mid();c.fillStyle='#fff3df';c.strokeStyle='#fff3df';c.lineWidth=3;F(246,B);const w=c.measureText('2027').width,z=246*Math.min(1,488/w);F(z,B);c.fillText('2027',270,226);c.strokeText('2027',270,226);
-      c.globalAlpha=.34;c.drawImage(shadowIm,150,488,250,50);c.globalAlpha=1;const Q=IM.poster;if(Q){const h=226,w=h*Q.width/Q.height;c.drawImage(Q,268-w/2,470-h,w,h)}else{const n=IM.jump.width/6;c.drawImage(IM.jump,(9%6)*n,n,n,n,118,222,318,318)}wish(580,48,440,'#1b2050');mid();c.fillStyle='#fff3df';F(23,B);c.fillText(NAME,270,50)}
-    if(kind===2){world(600,2,2.6);c.globalAlpha=1;hills(566,2,2.8,700);land(562,2,null,.35);sky([[46,206,9,.9],[96,150,5,.7],[38,330,6,.7],[84,262,4,.55],[118,214,6,.8],[30,428,5,.6],[494,190,7,.85],[446,150,4,.6],[508,292,10,.9],[462,238,5,.7],[424,206,4,.6],[500,398,6,.7],[34,96,5,.6],[508,92,6,.7],[270,196,4,.5]],'#fff6e6');faceIm(0,-8,150,556);mid();c.fillStyle='#2a2050';F(52,B);c.fillText(NAME,270,104);F(16,S);c.fillText(count?`양 ${count}마리와 고대하는 2027년`:'양과 함께 고대하는 2027년',270,142)}
+    if(kind===0){ending(0,40,1);sky([[34,62,7,.8],[506,92,8,.85],[62,214,5,.6],[486,226,6,.7],[30,300,8,.75],[508,322,5,.6],[118,262,4,.5],[414,276,5,.6]],'#fff6e6');mid();const ink=float?'#2a2050':'#fff3df';c.fillStyle=ink;F(23,B);c.fillText(NAME,270,58);wish(128,56,440,ink);
+      mid();c.fillStyle='#1b2050';for(const[x,v,l]of[[74,count,'센 양'],[466,bestNow,'최고 기록']]){F(62,B);c.fillText(v,x,736);F(13,S);c.fillText(l,x,760)}F(40,B);c.fillText('2027',270,750)}
+    if(kind===1){poster();sky([[30,262,7,.8],[86,330,5,.6],[512,286,6,.75],[470,352,8,.85],[44,452,5,.55],[500,470,5,.6]],'#fff6e6');mid();c.fillStyle=c.strokeStyle='#fff3df';F(22,B);c.fillText(NAME,270,42);c.lineWidth=3;F(246,B);const z=246*Math.min(1,462/c.measureText('2027').width);F(z,B);c.fillText('2027',270,213);c.strokeText('2027',270,213);wish(692,50,440,'#1b2050')}
+    if(kind===2){world(724,2,2.6);c.globalAlpha=1;hills(676,2,2.8,700,undefined,undefined,1.6);land(672,2,null,.35);sky([[46,206,9,.9],[96,150,5,.7],[38,330,6,.7],[84,262,4,.55],[118,214,6,.8],[30,428,5,.6],[494,190,7,.85],[446,150,4,.6],[508,292,10,.9],[462,238,5,.7],[424,206,4,.6],[500,398,6,.7],[34,96,5,.6],[508,92,6,.7],[270,196,4,.5]],'#fff6e6');faceIm(0,5,212,604);mid();c.fillStyle='#2a2050';F(54,B);c.fillText(NAME,270,128);F(16,S);c.fillText(count?`양 ${count}마리와 고대하는 2027년`:'양과 함께 고대하는 2027년',270,168)}
   }}finally{plain=false;c=old;t=kt;fx=kf;float=fl;layout();fx=kf}return out}
 const pick3=(k,go)=>{kind=k;[0,1,2].forEach(i=>{$('d'+i).classList.toggle('on',i===k);$('dots').children[i].classList.toggle('on',i===k)});if(go)$('d'+k).scrollIntoView({inline:'center',block:'nearest',behavior:calm?'auto':'smooth'})};
 const LOCAL=location.protocol==='file:',NOTE='지금은 파일로 열려 있어요. 인터넷에 올린 주소로 열면 저장하고 공유할 수 있어요.';
 const showCards=async()=>{$('nt').textContent='';[0,1,2].forEach(i=>$('d'+i).replaceChildren());if(!$('dlg').open)$('dlg').showModal();$('deck').scrollLeft=0;pick3(0);blobs=[];await new Promise(r=>setTimeout(r,60));
   try{await Promise.race([document.fonts.load('60px Hahmlet',wishNow+'0123456789'),new Promise(r=>setTimeout(r,1500))])}catch{}
-  await Promise.race([poster(),new Promise(r=>setTimeout(r,2500))]);resultCard().forEach((e,i)=>{$('d'+i).replaceChildren(e);if(!LOCAL)e.toBlob(b=>{blobs[i]=b;const m=new Image();m.alt=['오늘 밤 기록','나의 2027','메롱 양'][i];m.onload=()=>$('d'+i).replaceChildren(m);m.src=URL.createObjectURL(b)},'image/png')})};
+  await Promise.race([posterReady(),new Promise(r=>setTimeout(r,2500))]);resultCard().forEach((e,i)=>{$('d'+i).replaceChildren(e);if(!LOCAL)e.toBlob(b=>{blobs[i]=b;const m=new Image();m.alt=['오늘 밤 기록','나의 2027','메롱 양'][i];m.onload=()=>$('d'+i).replaceChildren(m);m.src=URL.createObjectURL(b)},'image/png')})};
 [0,1,2].forEach(k=>$('d'+k).onclick=()=>k!==kind&&pick3(k,1));$('pp').onclick=()=>pick3((kind+2)%3,1);$('pn').onclick=()=>pick3((kind+1)%3,1);$('sh').onclick=showCards;
 {let w=0;$('deck').addEventListener('scroll',()=>{cancelAnimationFrame(w);w=requestAnimationFrame(()=>{const d=$('deck').getBoundingClientRect(),m=d.left+d.width/2;let b=0,o=1e9;[0,1,2].forEach(i=>{const q=$('d'+i).getBoundingClientRect(),v=Math.abs(q.left+q.width/2-m);if(v<o){o=v;b=i}});if(b!==kind)pick3(b)})},{passive:true})}
 $('deck').addEventListener('keydown',e=>{const v={ArrowLeft:-1,ArrowRight:1}[e.key];if(v){e.preventDefault();pick3(cl(kind+v,0,2),1)}});
 $('x').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 const NAMES=['좋은 한 해가 될 거양 기록.png','나의 2027.png','메롱 양.png'],asFile=()=>new File([blobs[kind]],NAMES[kind],{type:'image/png'}),canSend=(()=>{try{return HOSTED&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[new File([''],'a.png',{type:'image/png'})]})}catch{return false}})();if(canSend)$('cp').lastElementChild.textContent='공유하기';
 $('cp').onclick=async()=>{if(LOCAL){$('nt').textContent=NOTE;return}if(canSend&&blobs[kind]){try{await navigator.share({files:[asFile()],text:'좋은 한 해가 될 거양 '+LINK})}catch{}return}try{await navigator.clipboard.writeText(LINK);$('nt').textContent='링크를 복사했습니다.'}catch{$('nt').textContent=LINK}};
-$('sv').onclick=async()=>{if(LOCAL){$('nt').textContent=NOTE;return}const k0=kind;if(!blobs[k0]){$('nt').textContent='이미지를 준비하고 있어요.';for(let i=0;i<80&&!blobs[k0];i++)await new Promise(r=>setTimeout(r,100))}const b=blobs[k0];if(!b||!dl){$('nt').textContent='저장하지 못했어요. 그림을 꾹 누르거나 오른쪽 클릭해서 저장해 주세요.';return}try{await dl.save({filename:NAMES[k0],data:b});$('nt').textContent='이미지를 저장했어요.'}catch{$('nt').textContent='저장하지 못했어요. 그림을 꾹 누르거나 오른쪽 클릭해서 저장해 주세요.'}};
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,pic=k=>new File([blobs[k]],NAMES[k],{type:'image/png'});
+$('sv').onclick=async()=>{if(LOCAL){$('nt').textContent=NOTE;return}const k0=kind;if(!blobs[k0]){$('nt').textContent='이미지를 준비하고 있어요.';for(let i=0;i<80&&!blobs[k0];i++)await new Promise(r=>setTimeout(r,100))}const b=blobs[k0];if(b&&IOS){let ok=false;try{ok=navigator.canShare({files:[pic(k0)]})}catch{}if(ok){try{await navigator.share({files:[pic(k0)]});$('nt').textContent=''}catch(e){$('nt').textContent=e&&e.name==='AbortError'?'':'한 번 더 눌러 주세요.'}}else $('nt').textContent='그림을 길게 누르면 사진첩에 저장할 수 있어요.';return}if(!b||!dl){$('nt').textContent='저장하지 못했어요. 그림을 꾹 누르거나 오른쪽 클릭해서 저장해 주세요.';return}try{await dl.save({filename:NAMES[k0],data:b});$('nt').textContent='이미지를 저장했어요.'}catch{$('nt').textContent='저장하지 못했어요. 그림을 꾹 누르거나 오른쪽 클릭해서 저장해 주세요.'}};
 if(HOSTED){dl={save:async f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f.data);a.download=f.filename;a.click()}};0}
 window.claude?.use?.('downloads').then(d=>{if(d){dl=d;0}}).catch(()=>{});
 
@@ -657,7 +667,7 @@ addEventListener('resize',layout);
 for(let i=0;i<34;i++)fluff.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,v:.012+Math.random()*.02,p:Math.random()*TAU,a:.35+Math.random()*.5});
 layout();show(0);next=.4;requestAnimationFrame(frame);
 let got=0;const L=[['run','run'],['jump','jump'],['shy','shy'],['near','fence-near'],['far','fence-far'],['face','face'],['sit','sit'],['rrun','rrun'],['rjump','rjump'],['fl','float']].map(a=>load(...a).then(()=>{label(`양을 부르는 중 ${++got}/10`)}));
-Promise.all([...L,]).then(()=>{art.forEach((a,i)=>{const e=houseArt(PAL[i]);if(e)a.t[3]=soften(e,PAL[i],3)});enterIntro();poster();$('go').disabled=false;label('시작');if(W>700&&BOX.run)(async()=>{for(const k of ['jump','run','rjump','rrun'])try{const i=new Image();i.src='img/'+k+'-l.webp';await i.decode();IM[k+'-l']=i}catch{}})()}).catch(()=>{label('그림을 불러오지 못했습니다')});
+Promise.all([...L,]).then(()=>{art.forEach((a,i)=>{const e=houseArt(PAL[i]);if(e)a.t[3]=soften(e,PAL[i],3)});enterIntro();posterReady();$('go').disabled=false;label('시작');if(W>700&&BOX.run)(async()=>{for(const k of ['jump','run','rjump','rrun'])try{const i=new Image();i.src='img/'+k+'-l.webp';await i.decode();IM[k+'-l']=i}catch{}})()}).catch(()=>{label('그림을 불러오지 못했습니다')});
 }
 </script>
 </body>

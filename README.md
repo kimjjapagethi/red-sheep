@@ -17,5 +17,7 @@
 ## 서체
 Hahmlet(SIL Open Font License 1.1). 쓰는 글자만 추려 `index.html` 안에 넣었습니다. 라이선스는 `OFL.txt`에 있습니다.
 
+작은 글씨의 IBM Plex Sans KR과 숫자의 Oswald는 Google Fonts에서 불러옵니다. 둘 다 SIL Open Font License 1.1입니다.
+
 ## 만든 사람
 © 2026 Chaehyun Kim
