@@ -453,7 +453,7 @@ function orbit(back){ // 207: 붉은 양 열두 마리가 금빛 별가루를 �
   if(!back||!egg||egg.k!==207)return;const T=t-egg.t;if(T<0||T>12)return;const wide=W>700,x=fx,R=GR.R,top=GR.oy-GR.R,RR=R+Math.min(H*(wide?.26:.20),top-H*.13),am=Math.min(1.5,Math.asin(cl((W*.62)/RR,0,.98))),z=wide?H*.17:W*.25,gap=z*.92/RR,sp=(2*am+12*gap)/11.4;
   c.fillStyle='#ffb02e';for(let i=0;i<150;i++){const a=-am+HS(i+11)*2*am,u=(T*sp-am-a)/gap;if(u<0||u>13.5)continue;const w=(HS(i+31)-.5)*z*.9,e=cl(u*2,0,1)*cl((13.5-u)/2,0,1);c.globalAlpha=e*(.55+.4*Math.sin(t*4+i*2));c.beginPath();spark(x+Math.sin(a)*(RR+w),GR.oy-Math.cos(a)*(RR+w)+u*z*.012,z*(.025+.045*HS(i+51)));c.fill()}
   for(let j=11;j>=0;j--){const a=-am+T*sp-j*gap;if(a<-am-.2||a>am+.3)continue;const r_=RR+Math.sin(t*2.2+j*1.9)*z*.10;c.globalAlpha=1;drift1([4,2,8,1][j%4],x+Math.sin(a)*r_,GR.oy-Math.cos(a)*r_,z*(.86+.14*HS(j+5)),a+Math.sin(t*1.7+j)*.10,t)}c.globalAlpha=1}
-function surprise(k){egg={k,t};{const w=onBeat(.12);(k===27?[523.3,659.3,784,1046.5]:[392,523.3,659.3,784,987.8,1174.7]).forEach((f,i)=>piano(f,.55,w+i*TRI))}say('')}
+function surprise(k){egg={k,t};{const w=onBeat(.12);(k===27?[523.3,659.3,784,1046.5]:[392,523.3,659.3,784,987.8,1174.7]).forEach((f,i)=>piano(f,.55,w+i*TRI))}party(k,k===27?7.8:12);say('')}
 const FL=5;function drift1(i,x,y,z,a,T){const n=IM.fl.width/FL;c.save();c.translate(x,y);c.rotate(a);if(i%4===2)c.scale(-1,1);c.drawImage(IM.fl,(i%10%FL)*n,Math.floor((i%10)/FL)*n,n,n,-z/2,-z/2,z,z);c.restore()}
 const SOLO=17,HEAP={herd:[2.303, 1.169]},heapOf=()=>'herd';
 const fetchHeap=n=>{const h=heapOf(n);if(n>9&&n<50&&!IM[h])load(h,'herd5').catch(()=>{})}; // 필요한 더미 한 장만 미리 부른다
@@ -570,7 +570,7 @@ function unlock(){ // 아이폰은 손가락으로 눌렀을 때만 소리가 �
   if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch{return}out=ac.createGain();out.gain.value=.9;const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);echo=ac.createDelay(1);echo.delayTime.value=.36;const fb=ac.createGain(),lp=ac.createBiquadFilter();fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=1700;echo.connect(lp).connect(fb).connect(echo);lp.connect(out);
     const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}
   if(ac.state!=='running')ac.resume?.()}
-for(const e of ['touchend','pointerup','click','keydown'])addEventListener(e,unlock,{passive:true});
+for(const e of ['touchend','pointerup','click','keydown'])addEventListener(e,()=>{unlock();if(state==='intro'&&!want){music(1);loadKeys()}},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ac?.suspend?.()}else if(ac){ac.resume?.();}});
 const tone=(f,d,v,type='sine',when=0,wet=0)=>{if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(out);if(wet){const w=ac.createGain();w.gain.value=wet;g.connect(w).connect(echo)}o.start(n);o.stop(n+d+.05)};
 /* 배경 음악: 오르골 자장가. 음악 파일이 있으면 그 파일을 튼다 */
@@ -599,7 +599,15 @@ const KEYS=[60,64,67,71,74,77,81,84];let keyRaw=null,keys=null;const fetchKeys=(
 const loadKeys=()=>{if(keys||!ac)return;Promise.resolve(fetchKeys()).then(b=>b&&!keys&&new Promise((ok,no)=>{const p=ac.decodeAudioData(b.slice(0),ok,no);p?.catch?.(()=>{})}).then(d=>keys=d,()=>{}))};
 const piano=(f,v,when=0)=>{if(!ac||mute||!keys)return;const m=Math.round(69+12*Math.log2(fit(f,when)/440)),k=KEYS.reduce((a,x,i)=>Math.abs(x-m)<Math.abs(KEYS[a]-m)?i:a,0),r=2**((m-KEYS[k])/12),n=ac.currentTime+Math.max(0,when-.05),s=ac.createBufferSource(),g=ac.createGain();s.buffer=keys;s.playbackRate.value=r;g.gain.value=v;s.connect(g).connect(out);s.start(n,k*2.6,2.55)};
 /* 잠이 들면 음악이 이불 속에서 듣는 것처럼 멀어지고, 새해 아침에 다시 맑아진다 */
-const muffle=(on,d)=>{if(!band)return;const n=ac.currentTime;for(const[p,v]of[[band.lp.frequency,on?420:16000],[band.g.gain,on?LOUD*.5:LOUD]]){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else{const x=p.value;p.cancelScheduledValues(n);p.setValueAtTime(x,n)}p[p===band.g.gain?'linearRampToValueAtTime':'exponentialRampToValueAtTime'](v,n+d)}};
+let fun=null;const PARTY={27:{f:'party-light'},207:{f:'party'}},fetchParty=k=>PARTY[k].raw||(PARTY[k].raw=fetch('audio/'+PARTY[k].f+'.mp3?2').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null)); // 27은 살짝 들뜬 편곡, 207은 신나는 편곡
+const loadParty=k=>{const q=PARTY[k];if(q.tune||!ac)return;fetchParty(k).then(b=>b&&!q.tune&&new Promise((ok,no)=>{const p=ac.decodeAudioData(b.slice(0),ok,no);p?.catch?.(()=>{})}).then(d=>q.tune=d,()=>{}))};
+const hold=(p,n)=>{if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else{const x=p.value;p.cancelScheduledValues(n);p.setValueAtTime(x,n)}};
+/* 신나는 편곡: 배경곡과 마디, 코드가 똑같은 두 배 빠른 스윙. 지금 자리에서 그대로 갈아탔다가 돌아온다 */
+function party(k,len){const q=PARTY[k];if(!inTune()||!q.tune)return;const top=LOUD*(k===27?1:1.1);endParty(.05);const w=onBeat(.1),n=ac.currentTime+w,s=ac.createBufferSource(),g=ac.createGain(),end=n+len-w;s.buffer=q.tune;s.loop=true;s.loopStart=LOOP[0];s.loopEnd=LOOP[1];s.connect(g).connect(out);s.start(n,LOOP[0]+songAt(w));
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(top,n+.12);g.gain.setValueAtTime(top,end-1);g.gain.linearRampToValueAtTime(0,end+.4);s.stop(end+.5);
+  const b=band.g.gain;hold(b,n-.02);b.linearRampToValueAtTime(.0001,n+.25);b.setValueAtTime(.0001,end-1);b.linearRampToValueAtTime(LOUD,end+.6);fun={s,g,end}}
+function endParty(d){if(!fun)return;const n=ac.currentTime,{s,g,end}=fun;fun=null;if(n>end)return;hold(g.gain,n);g.gain.linearRampToValueAtTime(0,n+d);try{s.stop(n+d+.05)}catch{}}
+const muffle=(on,d)=>{endParty(on?1.6:.6);if(!band)return;const n=ac.currentTime;for(const[p,v]of[[band.lp.frequency,on?420:16000],[band.g.gain,on?LOUD*.5:LOUD]]){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(n);else{const x=p.value;p.cancelScheduledValues(n);p.setValueAtTime(x,n)}p[p===band.g.gain?'linearRampToValueAtTime':'exponentialRampToValueAtTime'](v,n+d)}};
 const upright=(f,v,when=0,to=f)=>{if(!ac||mute)return;const n=ac.currentTime+when,g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(1100,n);lp.frequency.exponentialRampToValueAtTime(260,n+.35);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.010);g.gain.exponentialRampToValueAtTime(.0001,n+1.1);lp.connect(g).connect(out);for(const[m,a]of[[1,1],[2,.45],[3,.18]]){const o=ac.createOscillator(),k=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f*m,n);o.frequency.exponentialRampToValueAtTime(to*m,n+.45);k.gain.value=a;o.connect(k).connect(lp);o.start(n);o.stop(n+1.2)}}; // 뜯는 베이스
 let hiss=null;const brush=(v,d=.2,when=0,f=2600)=>{if(!ac||mute)return;if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const q=hiss.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1}const n=ac.currentTime+when,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=hiss;b.type='bandpass';b.frequency.value=f;b.Q.value=.6;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+d*.25);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(b).connect(g).connect(out);s.start(n,Math.random()*.5,d+.05)}; // 브러시
 const thump=()=>{tone(55,.12,.11,'sine');brush(.030,.13)};
@@ -614,7 +622,7 @@ const tease=(when=0)=>{bleat(when,.27,[523.3,.30,8,.22,1.12]);bleat(when+.30,.28
 const mehe=(when=0)=>{bleat(when,.21,[440,.20,9,.2,1.2]);brush(.05,.09,when+.17,1700);bleat(when+.21,.19,[587.3,.95,12.5,.6,1.25,1.34]);}; // 메롱 양의 신난 '메헤~'
 const click=()=>{if(!ac||mute)return;const n=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*.035,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,7);for(const[w,f0,q,v]of[[0,2300,1.6,.95],[.004,900,2.5,.80],[.070,1500,1.8,.65],[.074,620,2.5,.48]]){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=f0;f.Q.value=q;g.gain.value=v;s.connect(f).connect(g).connect(out);s.start(n+w)}}; // 계수기: 나무 섞인 '철컥'
 
-setTimeout(fetchTune,1200);setTimeout(fetchKeys,3000);
+setTimeout(fetchTune,1200);setTimeout(fetchKeys,3000);setTimeout(()=>fetchParty(27),5000);
 /* ── 게임 ─────────────────────────────────────── */
 $('win').innerHTML='<div><span>'.concat('<i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>','</span></div>').repeat(3);
 const cols=[...$('win').querySelectorAll('span')],show=n=>String(Math.min(999,n)).padStart(3,'0').split('').forEach((d,i)=>cols[i].style.transform=`translateY(${-10*d}%)`);
@@ -638,13 +646,13 @@ const secret=n=>n===27||n===207?n:0;let pre=0,typed='';addEventListener('keydown
 function begin(peekAt){
   setTimeout(()=>{digit27('2');digit27('7')},900);
   pre=secret(+peekAt)||(state==='intro'?secret(+(location.search.match(/\d+/)||[0])[0]):0);
-  unlock();music(1);muffle(0,.8);loadKeys();
+  unlock();music(1);muffle(0,.8);loadKeys();loadParty(27);if(pre===207)loadParty(207);
   herd=[];sky=[];figs=[];mist=null;peek=null;beat=[];cam.v=0;$('dlg').open&&$('dlg').close();$('tally').classList.remove('off');$('lives').classList.remove('off');made=count=perfect=run=bestRun=0;lives=SET.lives;nod=0;free=3;showLives();t=0;safe=0;egg=null;lead=-99;cam.k=0;if(cam.u<COVER()-.02){cam.u=VIEW.u;cam.d=VIEW.d;cam.r=VIEW.r;cam.y=0}$('home').hidden=false;$('fade').classList.remove('go');next=4.4;wake=0;show(0);$('intro').hidden=$('end').hidden=true;state='play';if(pre){made=count=pre-2;show(count);cam.k=count/15;cam.u=Math.exp(Math.log(MINU())*farAt(count));cam.d=VIEW.d/cam.u;cam.r=Math.exp(mix(Math.log(FLAT),Math.log(VIEW.r),(y=>y*y*(3-2*y))(cl(count/60,0,1))));cov=0}$('tally').focus({preventScroll:true})}
 const twoLines=s=>s.split('/');
 const starInk=on=>{const n=108,e=document.createElement('canvas');e.width=e.height=n;const g=e.getContext('2d');g.translate(n/2,n/2);g.scale(n/26,n/26);g.fillStyle='#000';g.beginPath();g.moveTo(0,-12);g.quadraticCurveTo(1.6,-1.8,9.6,0);g.quadraticCurveTo(1.6,1.8,0,12);g.quadraticCurveTo(-1.6,1.8,-9.6,0);g.quadraticCurveTo(-1.6,-1.8,0,-12);g.fill();
   const im=g.getImageData(0,0,n,n),d=im.data,A=[255,196,116],B=[255,240,214],K=on?[206,122,104]:[36,42,104],M=[92,96,164];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4;if(d[i+3]<110){d[i+3]=0;continue}const u=(x-n/2)/(n/2),v=(y-n/2)/(n/2),l=.5-u*.45-v*.62,r=Math.random(),k=on?(r<cl((l-.42)*1.5,0,.95)?B:r>1-cl((.42-l)*1.35,0,.85)?K:A):(r<cl((l-.45)*1.1,0,.6)?M:K),j=(Math.random()-.5)*12;for(let q=0;q<3;q++)d[i+q]=k[q]+j}g.putImageData(im,0,0);return e.toDataURL()};let inkOn='',inkOff='';
 const showLives=()=>{inkOn=inkOn||starInk(1);inkOff=inkOff||starInk(0);$('lives').innerHTML=Array.from({length:SET.lives},(_,i)=>`<img alt="" src="${i<lives?inkOn:inkOff}" class="${i<lives?'':'x'}">`).join('');$('lives').setAttribute('aria-label',`남은 기회 ${lives}번`)};
-function hit(q,m){count++;if(count>=999){show(count);finish();return}addStar();run++;if(run%10===0&&count<SET.peek)boo(0);bestRun=Math.max(bestRun,run);show(count);if(!q)perfect++;
+function hit(q,m){count++;if(count===120)loadParty(207);if(count>=999){show(count);finish();return}addStar();run++;if(run%10===0&&count<SET.peek)boo(0);bestRun=Math.max(bestRun,run);show(count);if(!q)perfect++;
   let w=q?'좋아요':'딱!';say(w);bleat(.05,q?.15:.19);;if(count===27||count===207)surprise(count)}
 let safe=0,free=0;
 function bad(i){if(state!=='play'||t<safe)return;safe=t+.45;run=0;if(!count&&free>0){free--;say('');return}lives--;nod=1;if(lives<=1)fetchHeap(count);showLives();say(lives===2?'눈꺼풀이 무겁다…':lives===1?'깜빡 졸았다…':'');upright(root(),.16);brush(.05,.35,.24,1700);if(lives<=0)finish()}
@@ -661,7 +669,7 @@ function finish(){
   endTimer=setTimeout(()=>{$('tally').classList.add('off');$('lives').classList.add('off');float=count>=50;e.className='ov dream'+(float?' mist':'');$('home').hidden=true;state='dream';dream=0;fl=null;music(1);muffle(0,3.2);
     $('es').textContent='2027';$('et').innerHTML=twoLines(wishNow).map(s=>`<span style="display:block">${s}</span>`).join('');fitWish();$('n1').textContent=count;$('n2').textContent=best;$('nl').textContent=isNew&&count?'새 최고 기록':'최고 기록';bestNow=best;e.hidden=false;$('re').focus({preventScroll:true})},4700)}
 /* 처음 화면으로 */
-function enterIntro(){music(0);clearTimeout(endTimer);state='intro';t=0;next=1.2;herd=[];sky=[];made=0;count=0;nod=0;cam.d=VIEW.d;cam.v=0;cam.u=COVER();cam.d=VIEW.d/cam.u;cam.r=VIEW.r;cam.k=0;cam.y=0;fx=W*(W>700?.5:.5);mist=null;peek=null;figs=[];$('intro').hidden=false;$('end').hidden=true;$('home').hidden=true;$('fade').classList.remove('go');$('tally').classList.add('off');$('lives').classList.add('off')}
+function enterIntro(){muffle(0,1.6);clearTimeout(endTimer);state='intro';t=0;next=1.2;herd=[];sky=[];made=0;count=0;nod=0;cam.d=VIEW.d;cam.v=0;cam.u=COVER();cam.d=VIEW.d/cam.u;cam.r=VIEW.r;cam.k=0;cam.y=0;fx=W*(W>700?.5:.5);mist=null;peek=null;figs=[];$('intro').hidden=false;$('end').hidden=true;$('home').hidden=true;$('fade').classList.remove('go');$('tally').classList.add('off');$('lives').classList.add('off')}
 $('home').onclick=$('hm').onclick=()=>{enterIntro();$('go').focus({preventScroll:true})};
 
 /* ── 결과 공유하기 ─────────────────────────────────── */
