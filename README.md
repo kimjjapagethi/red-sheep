@@ -11,7 +11,7 @@
 ## 음악
 `audio/bgm.mp3`는 이 게임을 위해 새로 만든 곡입니다. 다른 곡으로 바꾸려면 같은 이름의 파일로 덮어쓰고, `index.html`의 `LOOP=[1,81]`을 `LOOP=null`로 바꿉니다.
 `audio/piano.mp3`는 이스터에그에서 쓰는 같은 피아노의 여덟 음입니다.
-`audio/party-light.mp3`(27)와 `audio/party.mp3`(207)는 이스터에그 동안 흐르는 같은 곡의 빠른 편곡입니다. `bgm.mp3`를 바꾸면 이 파일들도 함께 바꿔야 합니다.
+`audio/party-light.mp3`(27)와 `audio/party.mp3`(207)는 이스터에그 동안 흐르는 같은 곡의 다른 편곡입니다. `bgm.mp3`를 바꾸면 이 파일들도 함께 바꿔야 합니다.
 피아노 소리(네 파일 모두): Salamander Grand Piano V3, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (음높이와 울림을 다듬어 사용)
 
 ## 기록
